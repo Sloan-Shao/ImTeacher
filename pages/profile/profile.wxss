@@ -1,0 +1,202 @@
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 14rpx 0;
+}
+
+.mini-btn {
+  min-width: 132rpx;
+  height: 64rpx;
+  border-radius: 12rpx;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 24rpx;
+  line-height: 64rpx;
+}
+
+.mini-btn::after {
+  border: 0;
+}
+
+.package-note {
+  margin: 24rpx 0;
+}
+
+.join-input {
+  margin-top: 24rpx;
+}
+
+.form-field {
+  margin-top: 24rpx;
+}
+
+.label {
+  display: block;
+  margin-bottom: 12rpx;
+  color: #334155;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.picker-field {
+  min-height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+  border: 1rpx solid #cbd5e1;
+  border-radius: 12rpx;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 28rpx;
+}
+
+.student-balance-card {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  border: 1rpx solid #bfdbfe;
+  border-radius: 16rpx;
+  background: #eff6ff;
+}
+
+.student-balance-card text {
+  color: #64748b;
+  font-size: 24rpx;
+}
+
+.student-balance-card view {
+  margin-top: 8rpx;
+  color: #1d4ed8;
+  font-size: 36rpx;
+  font-weight: 900;
+}
+
+.warning-note {
+  margin-top: 18rpx;
+  padding: 18rpx;
+  border-radius: 12rpx;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.classroom-card {
+  display: grid;
+  gap: 10rpx;
+  margin-top: 20rpx;
+  padding: 24rpx;
+  border: 1rpx solid #bfdbfe;
+  border-radius: 16rpx;
+  background: #eff6ff;
+}
+
+.classroom-name {
+  color: #1d4ed8;
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.invite-code {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 16rpx;
+  background: #ffffff;
+  text-align: center;
+}
+
+.invite-code text {
+  color: #64748b;
+  font-size: 24rpx;
+}
+
+.invite-code view {
+  margin-top: 10rpx;
+  color: #2563eb;
+  font-size: 48rpx;
+  font-weight: 900;
+}
+
+.package-request,
+.request-history {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #e2e8f0;
+}
+
+.package-request:last-child,
+.request-history:last-child {
+  border-bottom: 0;
+}
+
+.request-title {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.actions.single {
+  grid-template-columns: 1fr;
+}
+
+.action-btn {
+  height: 72rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  line-height: 72rpx;
+}
+
+.action-btn::after {
+  border: 0;
+}
+
+.approve {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.reject {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.status {
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.pending {
+  color: #d97706;
+}
+
+.approved {
+  color: #15803d;
+}
+
+.rejected {
+  color: #dc2626;
+}
+
+.empty {
+  padding: 56rpx 0;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.suggestion {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #e2e8f0;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.suggestion:last-child {
+  border-bottom: 0;
+}

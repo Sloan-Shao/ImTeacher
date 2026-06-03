@@ -1,0 +1,76 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}
+
+.task-card {
+  min-height: 150rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 24rpx;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 16rpx;
+  background: #ffffff;
+  color: #475569;
+}
+
+.task-number {
+  color: #2563eb;
+  font-size: 48rpx;
+  font-weight: 900;
+}
+
+.invite {
+  margin-top: 24rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background: #eff6ff;
+  text-align: center;
+}
+
+.invite text {
+  color: #64748b;
+  font-size: 24rpx;
+}
+
+.invite view {
+  margin-top: 8rpx;
+  color: #1d4ed8;
+  font-size: 48rpx;
+  font-weight: 900;
+}
+
+.todo {
+  display: flex;
+  justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #e2e8f0;
+  color: #334155;
+}
+
+.todo:last-child {
+  border-bottom: 0;
+}
+
+.mini-btn {
+  min-width: 120rpx;
+  height: 64rpx;
+  border-radius: 12rpx;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 24rpx;
+  line-height: 64rpx;
+}
+
+.mini-btn::after {
+  border: 0;
+}

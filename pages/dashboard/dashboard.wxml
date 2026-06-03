@@ -1,0 +1,149 @@
+<view class="page">
+  <view class="hero">
+    <view>
+      <text class="muted small">{{role === 'teacher' ? '教师工作台' : '当前学生'}}</text>
+      <view class="title">{{role === 'teacher' ? teacher.name : student.name}}</view>
+    </view>
+    <view class="tag">{{role === 'teacher' ? classroom.inviteCode : '学生端'}}</view>
+  </view>
+
+  <block wx:if="{{role === 'teacher'}}">
+    <view class="section teacher-summary">
+      <view class="summary-card" bindtap="goStudents">
+        <text class="summary-number">{{studentCount}}</text>
+        <text class="muted small">学生总数</text>
+      </view>
+      <view class="summary-card" bindtap="goTodos">
+        <text class="summary-number">{{pendingTotal}}</text>
+        <text class="muted small">待处理</text>
+      </view>
+    </view>
+
+    <view class="section grid">
+      <button class="quick-action primary" bindtap="goAppointments">
+        <text class="quick-title">排课时段</text>
+        <text class="quick-sub">管理公开、指定学生和已预约时段</text>
+      </button>
+      <button class="quick-action" bindtap="goStudents">
+        <text class="quick-title">学生管理</text>
+        <text class="quick-sub">查看每位学生自己的剩余课时</text>
+      </button>
+      <button class="quick-action" bindtap="goHistory">
+        <text class="quick-title">课时流水</text>
+        <text class="quick-sub">查看扣课、入账和余额变化记录</text>
+      </button>
+      <button class="quick-action" bindtap="goProfile">
+        <text class="quick-title">课堂管理</text>
+        <text class="quick-sub">邀请码、加入申请、入账申请</text>
+      </button>
+    </view>
+
+    <view class="section panel todo-entry" bindtap="goTodos">
+      <view>
+        <view class="section-title">待办事项</view>
+        <text class="muted small">{{pendingSummaryText}}</text>
+      </view>
+      <view class="todo-badge">
+        <text>{{pendingTotal}}</text>
+        <text>条</text>
+      </view>
+    </view>
+
+    <view class="section panel">
+      <view class="section-title">低课时学生</view>
+      <block wx:if="{{lowStudents.length}}">
+        <block wx:for="{{lowStudents}}" wx:key="id">
+          <view class="student-row" data-id="{{item.id}}" bindtap="goStudents">
+            <view>
+              <view class="record-title">{{item.name}}</view>
+              <text class="muted small">{{item.note}}</text>
+            </view>
+            <text class="danger">{{item.remainingHours}} 课时</text>
+          </view>
+        </block>
+      </block>
+      <view wx:else class="empty-mini">暂无低课时学生</view>
+    </view>
+
+    <view class="section panel">
+      <view class="section-title">课堂邀请码</view>
+      <view class="invite-code">{{classroom.inviteCode}}</view>
+      <text class="muted small">学生通过邀请码申请加入，老师通过后才能看到课堂信息。</text>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="balance panel">
+      <view class="row">
+        <view>
+          <text class="muted small">剩余课时</text>
+          <view class="balance-number">{{remainingHours}}</view>
+        </view>
+        <view class="tag">{{remainingText}}</view>
+      </view>
+      <progress percent="{{progressPercent}}" stroke-width="10" activeColor="#2563eb" backgroundColor="#e2e8f0" />
+      <view class="row balance-meta">
+        <text class="muted small">总计 {{totalHours}} 课时</text>
+        <text class="muted small">已用 {{usedHours}} 课时</text>
+      </view>
+    </view>
+
+    <view wx:if="{{lowBalance}}" class="section panel alert-panel">
+      <view>
+        <view class="section-title danger">课时偏低</view>
+        <text class="muted small">剩余不足 2 课时，请及时提交入账申请或联系老师添加课时包。</text>
+      </view>
+    </view>
+
+    <view wx:if="{{nextAppointment}}" class="section panel">
+      <view class="row">
+        <view>
+          <text class="muted small">下一节课</text>
+          <view class="section-title">{{nextAppointment.topic}}</view>
+          <text class="muted small">{{nextAppointment.timeText}}</text>
+        </view>
+        <button class="mini-btn" bindtap="goAppointments">预约</button>
+      </view>
+    </view>
+
+    <view wx:if="{{activeSession}}" class="section panel active-panel">
+      <view>
+        <text class="tag">上课中</text>
+        <view class="section-title active-title">已于 {{activeStartText}} 签到</view>
+        <text class="muted small">下课后会按实际分钟数提交老师确认</text>
+      </view>
+      <button class="btn btn-primary" bindtap="goSession">去下课</button>
+    </view>
+
+    <view wx:else class="section grid">
+      <button class="quick-action primary" bindtap="goSession">
+        <text class="quick-title">开始上课</text>
+        <text class="quick-sub">学生签到，系统记录开始时间</text>
+      </button>
+      <button class="quick-action" bindtap="goMakeup">
+        <text class="quick-title">申请补签</text>
+        <text class="quick-sub">忘记签到或下课时提交说明</text>
+      </button>
+      <button class="quick-action" bindtap="goAppointments">
+        <text class="quick-title">预约课程</text>
+        <text class="quick-sub">提交预约、改约或取消申请</text>
+      </button>
+    </view>
+
+    <view class="section panel">
+      <view class="row">
+        <text class="section-title">最近记录</text>
+        <text class="link" bindtap="goHistory">查看全部</text>
+      </view>
+      <block wx:for="{{recentSessions}}" wx:key="id">
+        <view class="record">
+          <view>
+            <view class="record-title">{{item.startText}}</view>
+            <text class="muted small">{{item.durationText}} · 扣 {{item.deductedHours}} 课时</text>
+          </view>
+          <text class="record-source">{{item.sourceText}}</text>
+        </view>
+      </block>
+    </view>
+  </block>
+</view>

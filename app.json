@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/dashboard/dashboard",
+    "pages/todos/todos",
+    "pages/teacher/teacher",
+    "pages/students/students",
+    "pages/appointments/appointments",
+    "pages/session/session",
+    "pages/history/history",
+    "pages/makeup/makeup",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTitleText": "课时管家",
+    "navigationBarBackgroundColor": "#f8fafc",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8fafc"
+  },
+  "tabBar": {
+    "color": "#64748b",
+    "selectedColor": "#2563eb",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/dashboard",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/session/session",
+        "text": "课务"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "记录"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "管理"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

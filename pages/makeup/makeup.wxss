@@ -1,0 +1,87 @@
+.form-field {
+  margin-top: 24rpx;
+}
+
+.label {
+  display: block;
+  margin-bottom: 12rpx;
+  color: #334155;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.request,
+.history-request {
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #e2e8f0;
+}
+
+.request:last-child,
+.history-request:last-child {
+  border-bottom: 0;
+}
+
+.request-title {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.meta {
+  display: grid;
+  gap: 10rpx;
+  margin-top: 16rpx;
+  color: #64748b;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin-top: 22rpx;
+}
+
+.action-btn {
+  height: 72rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  line-height: 72rpx;
+}
+
+.action-btn::after {
+  border: 0;
+}
+
+.approve {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.reject {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.status {
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.pending {
+  color: #d97706;
+}
+
+.approved {
+  color: #15803d;
+}
+
+.rejected {
+  color: #dc2626;
+}
+
+.empty {
+  padding: 72rpx 0;
+  color: #94a3b8;
+  text-align: center;
+}

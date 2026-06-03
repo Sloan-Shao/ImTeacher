@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="panel hero">
+    <view>
+      <text class="muted small">老师待处理</text>
+      <view class="title">待办事项</view>
+    </view>
+    <view class="total-badge">
+      <text>{{total}}</text>
+      <text>条</text>
+    </view>
+  </view>
+
+  <view class="section panel">
+    <block wx:for="{{items}}" wx:key="key">
+      <view class="todo-item" data-action="{{item.action}}" bindtap="openTodo">
+        <view>
+          <view class="todo-title">{{item.title}}</view>
+          <text class="muted small">{{item.desc}}</text>
+        </view>
+        <view class="todo-count {{item.count ? 'active' : ''}}">
+          <text>{{item.count}}</text>
+          <text>条</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

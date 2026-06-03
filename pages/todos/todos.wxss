@@ -1,0 +1,78 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.total-badge {
+  min-width: 116rpx;
+  height: 82rpx;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6rpx;
+  border-radius: 16rpx;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.total-badge text:first-child {
+  font-size: 42rpx;
+  font-weight: 800;
+}
+
+.total-badge text:last-child {
+  font-size: 24rpx;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #e2e8f0;
+}
+
+.todo-item:first-child {
+  padding-top: 0;
+}
+
+.todo-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.todo-title {
+  margin-bottom: 8rpx;
+  color: #0f172a;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.todo-count {
+  flex-shrink: 0;
+  min-width: 92rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4rpx;
+  border-radius: 14rpx;
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.todo-count.active {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.todo-count text:first-child {
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.todo-count text:last-child {
+  font-size: 22rpx;
+}

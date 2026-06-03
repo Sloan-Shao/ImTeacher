@@ -1,0 +1,82 @@
+<view class="page">
+  <block wx:if="{{role === 'teacher'}}">
+    <view class="panel status-panel">
+      <text class="muted small">教师课务</text>
+      <view class="title">课务处理</view>
+      <text class="muted">处理待确认扣课、补签审批和学生课时记录。</text>
+    </view>
+
+    <view class="section task-grid">
+      <view class="task-card" bindtap="goAppointments">
+        <text class="task-number">{{pendingAppointmentCount}}</text>
+        <text>预约确认</text>
+      </view>
+      <view class="task-card" bindtap="goHistory">
+        <text class="task-number">{{pendingSessionCount}}</text>
+        <text>确认扣课</text>
+      </view>
+      <view class="task-card" bindtap="goMakeup">
+        <text class="task-number">{{pendingMakeupCount}}</text>
+        <text>补签审批</text>
+      </view>
+      <view class="task-card" bindtap="goStudents">
+        <text class="task-number">{{studentCount}}</text>
+        <text>学生课时</text>
+      </view>
+    </view>
+
+    <view class="section panel">
+      <view class="section-title">快捷入口</view>
+      <view class="teacher-link" bindtap="goAppointments">
+        <text>排课时段</text>
+        <text>设置可约时间、处理预约</text>
+      </view>
+      <view class="teacher-link" bindtap="goHistory">
+        <text>确认扣课</text>
+        <text>审核学生下课后提交的课程记录</text>
+      </view>
+      <view class="teacher-link" bindtap="goMakeup">
+        <text>补签审批</text>
+        <text>处理忘记签到或下课的补签申请</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="panel status-panel">
+      <text class="muted small">当前状态</text>
+      <view class="title">{{activeSession ? '正在上课' : '未开始上课'}}</view>
+      <text class="muted">{{statusText}}</text>
+    </view>
+
+    <view wx:if="{{activeSession}}" class="section panel">
+      <view class="info-row">
+        <text class="muted">签到时间</text>
+        <text>{{startText}}</text>
+      </view>
+      <view class="info-row">
+        <text class="muted">当前预计时长</text>
+        <text>{{liveDurationText}}</text>
+      </view>
+      <view class="divider"></view>
+      <textarea class="textarea" placeholder="本次课程备注，如上课内容、迟到说明等" value="{{note}}" bindinput="onNoteInput" />
+      <button class="btn btn-primary submit" bindtap="finish">下课并提交确认</button>
+    </view>
+
+    <view wx:else class="section panel">
+      <view class="notice">
+        <view class="section-title">开始前确认</view>
+        <text class="muted">签到后会记录开始时间。下课时按分钟计算本次课程消耗，并同步到老师和学生可见的历史记录。</text>
+      </view>
+      <button class="btn btn-primary submit" bindtap="start">签到开始上课</button>
+      <button class="btn btn-plain submit" bindtap="goMakeup">忘记签到，去补签</button>
+    </view>
+
+    <view class="section panel">
+      <view class="section-title">扣课规则</view>
+      <view class="rule">1 个课时 = 60 分钟，系统内部按分钟保存。</view>
+      <view class="rule">例如上课 85 分钟，会扣除 1.42 课时。</view>
+      <view class="rule">剩余课时不足时，仅扣到 0，并提醒提交入账申请或联系老师添加。</view>
+    </view>
+  </block>
+</view>

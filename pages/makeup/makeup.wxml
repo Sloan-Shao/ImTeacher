@@ -1,0 +1,55 @@
+<view class="page">
+  <view wx:if="{{role === 'student'}}" class="panel">
+    <view class="section-title">提交补签申请</view>
+    <view class="form-field">
+      <text class="label">开始时间</text>
+      <input class="input" placeholder="例如 2026-05-19 18:30" value="{{startTime}}" bindinput="onStartInput" />
+    </view>
+    <view class="form-field">
+      <text class="label">结束时间</text>
+      <input class="input" placeholder="例如 2026-05-19 20:00" value="{{endTime}}" bindinput="onEndInput" />
+    </view>
+    <view class="form-field">
+      <text class="label">补签原因</text>
+      <textarea class="textarea" placeholder="说明忘记签到/下课的原因" value="{{reason}}" bindinput="onReasonInput" />
+    </view>
+    <button class="btn btn-primary" bindtap="submit">提交给老师确认</button>
+  </view>
+
+  <view wx:if="{{role === 'teacher'}}" class="panel">
+    <view class="section-title">老师审批</view>
+    <block wx:if="{{pendingRequests.length}}">
+      <block wx:for="{{pendingRequests}}" wx:key="id">
+        <view class="request">
+          <view class="request-title">{{item.startText}}</view>
+          <view class="meta">
+            <text>结束：{{item.endText}}</text>
+            <text>时长：{{item.durationText}}</text>
+            <text>原因：{{item.reason}}</text>
+          </view>
+          <view class="actions">
+            <button class="action-btn reject" data-id="{{item.id}}" bindtap="reject">驳回</button>
+            <button class="action-btn approve" data-id="{{item.id}}" bindtap="approve">通过并扣课时</button>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">暂无待审批补签</view>
+  </view>
+
+  <view class="section panel">
+    <view class="section-title">补签记录</view>
+    <block wx:if="{{requests.length}}">
+      <block wx:for="{{requests}}" wx:key="id">
+        <view class="history-request">
+          <view class="row">
+            <text>{{item.startText}}</text>
+            <text class="status {{item.status}}">{{item.statusText}}</text>
+          </view>
+          <text class="muted small">{{item.durationText}} · {{item.reason}}</text>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">暂无补签记录</view>
+  </view>
+</view>

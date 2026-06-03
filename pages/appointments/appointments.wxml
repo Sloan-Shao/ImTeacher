@@ -1,0 +1,268 @@
+<view class="page">
+  <block wx:if="{{role === 'teacher'}}">
+    <view class="panel hero-panel">
+      <view>
+        <text class="muted small">未来 14 天</text>
+        <view class="title">排课时段</view>
+      </view>
+      <view class="tag">{{slots.length}} 个</view>
+    </view>
+
+    <view class="section tab-bar">
+      <button class="{{viewMode === 'overview' ? 'active' : ''}}" bindtap="showOverview">概览</button>
+      <button class="{{viewMode === 'batch' ? 'active' : ''}}" bindtap="showBatch">批量设置</button>
+      <button class="{{viewMode === 'calendar' ? 'active' : ''}}" bindtap="showCalendar">预约日历</button>
+    </view>
+
+    <block wx:if="{{viewMode === 'overview'}}">
+      <view class="section action-grid">
+        <view class="action-card primary" bindtap="showBatch">
+          <view class="action-title">批量设置</view>
+          <text>按周、日期、半天或整天快速生成时段</text>
+        </view>
+        <view class="action-card" bindtap="showCalendar">
+          <view class="action-title">预约日历</view>
+          <text>查看公开可约、指定学生和已预约状态</text>
+        </view>
+      </view>
+
+      <view class="section summary-grid">
+        <view>
+          <text>公开可约</text>
+          <b>{{openCount}}</b>
+        </view>
+        <view>
+          <text>指定学生</text>
+          <b>{{fixedCount}}</b>
+        </view>
+        <view>
+          <text>已预约</text>
+          <b>{{bookedCount}}</b>
+        </view>
+      </view>
+
+      <view class="section panel">
+        <view class="row">
+          <view class="section-title">近期时段</view>
+          <text class="muted small">{{overviewSlots.length}} 条</text>
+        </view>
+        <block wx:if="{{overviewSlots.length}}">
+          <block wx:for="{{overviewSlots}}" wx:key="id">
+            <view class="slot">
+              <view class="row">
+                <view>
+                  <view class="slot-title">{{item.timeText}}</view>
+                  <text class="muted small">{{item.lockText}}</text>
+                </view>
+                <text class="status {{item.status}}">{{item.statusText}}</text>
+              </view>
+              <view wx:if="{{item.note}}" class="note">{{item.note}}</view>
+            </view>
+          </block>
+        </block>
+        <view wx:else class="empty">暂无可预约时段</view>
+      </view>
+
+      <view wx:if="{{pendingAppointments.length}}" class="section panel">
+        <view class="section-title">待确认预约</view>
+        <block wx:for="{{pendingAppointments}}" wx:key="id">
+          <view class="appointment">
+            <view class="row">
+              <view>
+                <view class="appointment-title">{{item.topic}}</view>
+                <text class="muted small">{{item.timeText}}</text>
+              </view>
+              <text class="status pending">待确认</text>
+            </view>
+            <view class="actions">
+              <button class="action-btn reject" data-id="{{item.id}}" bindtap="reject">拒绝</button>
+              <button class="action-btn approve" data-id="{{item.id}}" bindtap="confirm">确认</button>
+            </view>
+          </view>
+        </block>
+      </view>
+    </block>
+
+    <block wx:elif="{{viewMode === 'batch'}}">
+      <view class="section panel">
+        <view class="row">
+          <view class="section-title">批量设置可约时段</view>
+          <text class="link" bindtap="showOverview">返回概览</text>
+        </view>
+
+        <view class="form-field">
+          <text class="label">设置范围</text>
+          <view class="lock-options">
+            <view class="option {{rangeWeeks === 1 ? 'active' : ''}}" bindtap="setOneWeek">未来 1 周</view>
+            <view class="option {{rangeWeeks === 2 ? 'active' : ''}}" bindtap="setTwoWeeks">未来 2 周</view>
+          </view>
+        </view>
+
+        <view class="form-field">
+          <text class="label">每周上课日</text>
+          <view class="weekday-grid">
+            <view wx:for="{{weekOptions}}" wx:key="value" class="weekday {{item.selected ? 'active' : ''}}" data-value="{{item.value}}" bindtap="toggleWeekday">{{item.label}}</view>
+          </view>
+        </view>
+
+        <view class="form-field">
+          <text class="label">一天内可约时间</text>
+          <view class="part-grid">
+            <view wx:for="{{dayPartOptions}}" wx:key="key" class="option {{dayPart === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="setDayPart">{{item.label}}</view>
+          </view>
+        </view>
+
+        <view class="time-grid">
+          <view class="form-field">
+            <text class="label">开始</text>
+            <input class="input" disabled="{{dayPart === 'full'}}" placeholder="10:00" value="{{customStart}}" bindinput="onCustomStartInput" />
+          </view>
+          <view class="form-field">
+            <text class="label">结束</text>
+            <input class="input" disabled="{{dayPart === 'full'}}" placeholder="17:00" value="{{customEnd}}" bindinput="onCustomEndInput" />
+          </view>
+        </view>
+        <text class="time-hint">{{timeRangeHint}}</text>
+
+        <view class="form-field">
+          <text class="label">时段类型</text>
+          <view class="lock-options">
+            <view class="option {{slotScope === 'public' ? 'active' : ''}}" bindtap="setPublicSlot">公开可约</view>
+            <view class="option {{slotScope === 'locked' ? 'active' : ''}}" bindtap="setLockedSlot">指定学生</view>
+          </view>
+        </view>
+
+        <view wx:if="{{slotScope === 'locked'}}" class="form-field">
+          <text class="label">选择学生</text>
+          <picker range="{{teacherStudents}}" range-key="name" value="{{selectedStudentIndex}}" bindchange="onStudentPickerChange">
+            <view class="picker-field">
+              <text>{{selectedStudentName || '请选择学生'}}</text>
+              <text>⌄</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-field">
+          <text class="label">备注</text>
+          <textarea class="textarea" placeholder="例如：周三晚预留给陈同学" value="{{note}}" bindinput="onNoteInput" />
+        </view>
+
+        <view class="preview">
+          <view class="row">
+            <text class="label">将生成</text>
+            <text class="muted small">{{previewSlots.length}} 个时段</text>
+          </view>
+          <block wx:for="{{previewSlots}}" wx:key="previewText">
+            <text class="preview-line">{{item.previewText}}</text>
+          </block>
+        </view>
+
+        <button class="btn btn-primary" bindtap="createBatchSlots">发布时段</button>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="section panel">
+        <view class="row">
+          <view>
+            <view class="section-title">学生预约日历</view>
+            <text class="muted small">{{weekRangeText}}</text>
+          </view>
+          <button class="mini-btn" bindtap="showBatch">新增</button>
+        </view>
+
+        <view class="calendar-grid">
+          <block wx:for="{{calendarDays}}" wx:key="key">
+            <view class="calendar-day {{item.className}}" data-date="{{item.dateValue}}" bindtap="selectCalendarDay">
+              <text>{{item.label}}</text>
+              <b>{{item.dateText}}</b>
+              <small>{{item.slotCount}} 个</small>
+            </view>
+          </block>
+        </view>
+
+        <view class="legend-list">
+          <text><i class="mini fixed"></i>指定学生</text>
+          <text><i class="mini open"></i>公开可约</text>
+          <text><i class="mini busy"></i>已预约</text>
+        </view>
+
+        <view class="selected-day-title">
+          <text>{{selectedCalendarText}}</text>
+          <text>{{selectedCalendarSlots.length}} 个时段</text>
+        </view>
+
+        <block wx:if="{{selectedCalendarSlots.length}}">
+          <block wx:for="{{selectedCalendarSlots}}" wx:key="id">
+            <view class="slot">
+              <view class="row">
+                <view>
+                  <view class="slot-title">{{item.timeText}}</view>
+                  <text class="muted small">{{item.lockText}}</text>
+                </view>
+                <text class="status {{item.status}}">{{item.statusText}}</text>
+              </view>
+              <view wx:if="{{item.note}}" class="note">{{item.note}}</view>
+              <view wx:if="{{item.status !== 'booked'}}" class="actions">
+                <button wx:if="{{item.status === 'open'}}" class="action-btn reject" data-id="{{item.id}}" bindtap="closeSlot">关闭</button>
+                <button wx:if="{{item.status === 'closed'}}" class="action-btn approve" data-id="{{item.id}}" bindtap="reopenSlot">重新开放</button>
+              </view>
+            </view>
+          </block>
+        </block>
+        <view wx:else class="empty">当天暂无可预约时段</view>
+      </view>
+    </block>
+  </block>
+
+  <block wx:else>
+    <view class="panel">
+      <view class="section-title">选择可预约时段</view>
+      <block wx:if="{{bookableSlots.length}}">
+        <block wx:for="{{bookableSlots}}" wx:key="id">
+          <view class="slot bookable {{selectedSlotId === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectSlot">
+            <view class="row">
+              <view>
+                <view class="slot-title">{{item.title}}</view>
+                <text class="muted small">{{item.timeText}}</text>
+              </view>
+              <text class="tag">{{item.lockText}}</text>
+            </view>
+            <view wx:if="{{item.note}}" class="note">{{item.note}}</view>
+          </view>
+        </block>
+        <view class="form-field">
+          <text class="label">预约备注</text>
+          <textarea class="textarea" placeholder="可填写其他说明" value="{{note}}" bindinput="onNoteInput" />
+        </view>
+        <button class="btn btn-primary" bindtap="bookSelectedSlot">提交预约申请</button>
+      </block>
+      <view wx:else class="empty">暂无可预约时段</view>
+    </view>
+
+    <view class="section panel">
+      <view class="row">
+        <text class="section-title">预约列表</text>
+        <text class="muted small">{{appointments.length}} 条</text>
+      </view>
+      <block wx:if="{{appointments.length}}">
+        <block wx:for="{{appointments}}" wx:key="id">
+          <view class="appointment">
+            <view class="row">
+              <view>
+                <view class="appointment-title">{{item.topic}}</view>
+                <text class="muted small">{{item.timeText}}</text>
+              </view>
+              <text class="status {{item.status}}">{{item.statusText}}</text>
+            </view>
+            <view wx:if="{{item.note}}" class="note">{{item.note}}</view>
+            <view class="actions">
+              <button wx:if="{{item.status !== 'cancelled'}}" class="action-btn reject" data-id="{{item.id}}" bindtap="cancel">取消</button>
+            </view>
+          </view>
+        </block>
+      </block>
+      <view wx:else class="empty">暂无预约</view>
+    </view>
+  </block>
+</view>

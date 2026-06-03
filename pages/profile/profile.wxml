@@ -1,0 +1,227 @@
+<view class="page">
+  <view wx:if="{{role === 'teacher'}}" class="panel">
+    <view class="row">
+      <view>
+        <text class="muted small">课堂管理</text>
+        <view class="title">{{teacher.name}}</view>
+      </view>
+      <view class="tag">{{classroom.inviteCode}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="profile-row">
+      <text class="muted">课堂名称</text>
+      <text>{{classroom.name}}</text>
+    </view>
+    <view class="profile-row">
+      <text class="muted">管理事项</text>
+      <text>加入申请、入账申请、课堂邀请码</text>
+    </view>
+  </view>
+
+  <view wx:else class="panel">
+    <view class="row">
+      <view>
+        <text class="muted small">学生</text>
+        <view class="title">{{student.name}}</view>
+      </view>
+      <view class="tag">{{roleText}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="profile-row">
+      <text class="muted">老师</text>
+      <text>{{teacher.name}}</text>
+    </view>
+    <view class="profile-row">
+      <text class="muted">剩余课时</text>
+      <text>{{remainingHours}} 课时</text>
+    </view>
+  </view>
+
+  <view wx:if="{{role === 'teacher'}}" class="section panel">
+    <view class="section-title">我的课堂</view>
+    <view class="classroom-card">
+      <text class="muted small">课堂名称</text>
+      <view class="classroom-name">{{classroom.name}}</view>
+      <text class="muted small">学生加入后，双方才能看到预约、课时、补签和流水信息。</text>
+    </view>
+    <view class="invite-code">
+      <text>课堂邀请码</text>
+      <view>{{classroom.inviteCode}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{role === 'student'}}" class="section panel">
+    <view class="section-title">加入老师课堂</view>
+    <text class="muted small">输入老师提供的邀请码，老师通过后才会建立课堂关系。</text>
+    <input class="input join-input" placeholder="请输入课堂邀请码" value="{{joinCode}}" bindinput="onJoinCodeInput" />
+    <textarea class="textarea package-note" placeholder="备注，可填写你和老师沟通的信息" value="{{joinNote}}" bindinput="onJoinNoteInput" />
+    <button class="btn btn-primary" bindtap="requestJoin">申请加入课堂</button>
+  </view>
+
+  <view wx:if="{{role === 'teacher'}}" class="section panel">
+    <view class="section-title">待确认加入申请</view>
+    <block wx:if="{{pendingJoinRequests.length}}">
+      <block wx:for="{{pendingJoinRequests}}" wx:key="id">
+        <view class="package-request">
+          <view class="row">
+            <text class="request-title">{{item.studentName}}</text>
+            <text class="tag">待确认</text>
+          </view>
+          <text class="muted small">{{item.note}}</text>
+          <view class="actions">
+            <button class="action-btn reject" data-id="{{item.id}}" bindtap="rejectJoin">拒绝</button>
+            <button class="action-btn approve" data-id="{{item.id}}" bindtap="approveJoin">通过</button>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">暂无加入申请</view>
+  </view>
+
+  <view wx:if="{{role === 'student'}}" class="section panel">
+    <view class="section-title">课堂关系记录</view>
+    <block wx:if="{{joinRequests.length}}">
+      <block wx:for="{{joinRequests}}" wx:key="id">
+        <view class="request-history">
+          <view class="row">
+            <text>{{item.createdText}}</text>
+            <text class="status {{item.status}}">{{item.statusText}}</text>
+          </view>
+          <text class="muted small">{{item.studentName}} · {{item.note}}</text>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">暂无课堂关系记录</view>
+  </view>
+
+  <view wx:if="{{role === 'student'}}" class="section panel">
+    <view class="section-title">课时包入账申请</view>
+    <text class="muted small">转账或线下付款完成后，在这里提交给老师确认。</text>
+    <textarea class="textarea package-note" placeholder="可填写转账时间、金额或备注，例如：5月19日微信转账" value="{{packageNote}}" bindinput="onPackageNoteInput" />
+    <button class="btn btn-primary" bindtap="requestPackage">提交 20 课时包入账申请</button>
+  </view>
+
+  <view wx:if="{{role === 'student'}}" class="section panel">
+    <view class="section-title">待确认撤销申请</view>
+    <block wx:if="{{pendingPackageCancelRequests.length}}">
+      <block wx:for="{{pendingPackageCancelRequests}}" wx:key="id">
+        <view class="package-request">
+          <view class="row">
+            <text class="request-title">{{item.packageTitle}}</text>
+            <text class="tag">{{item.minutesText}} 课时</text>
+          </view>
+          <text class="muted small">{{item.createdText}} · {{item.reason}}</text>
+          <view class="actions">
+            <button class="action-btn reject" data-id="{{item.id}}" bindtap="rejectCancelPackage">拒绝</button>
+            <button class="action-btn approve" data-id="{{item.id}}" bindtap="approveCancelPackage">同意撤销</button>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">暂无待确认撤销申请</view>
+  </view>
+
+  <view wx:if="{{role === 'teacher'}}" class="section panel">
+    <view class="section-title">为学生添加课时包</view>
+    <text class="muted small">学生已在微信聊天或线下完成付款后，老师选择对应学生并添加 20 课时包。</text>
+    <view class="warning-note">添加后老师不能直接删除；如误添加，需要发起撤销申请并由学生同意。</view>
+
+    <view class="form-field">
+      <text class="label">选择学生</text>
+      <picker range="{{teacherStudents}}" range-key="name" value="{{selectedPackageStudentIndex}}" bindchange="onPackageStudentChange">
+        <view class="picker-field">
+          <text>{{selectedPackageStudentName || '请选择学生'}}</text>
+          <text>⌄</text>
+        </view>
+      </picker>
+    </view>
+
+    <view wx:if="{{selectedPackageStudentId}}" class="student-balance-card">
+      <text>当前剩余</text>
+      <view>{{selectedPackageStudentHours}} 课时</view>
+    </view>
+
+    <textarea class="textarea package-note" placeholder="备注，例如：5月23日微信转账后老师手动入账" value="{{teacherPackageNote}}" bindinput="onTeacherPackageNoteInput" />
+
+    <view class="actions single">
+      <button class="action-btn approve" bindtap="addByTeacher">为该学生添加 20 课时包</button>
+    </view>
+  </view>
+
+  <view wx:if="{{role === 'teacher'}}" class="section panel">
+    <view class="section-title">老师添加记录</view>
+    <block wx:if="{{teacherAddedPackages.length}}">
+      <block wx:for="{{teacherAddedPackages}}" wx:key="id">
+        <view class="package-request">
+          <view class="row">
+            <view>
+              <text class="request-title">{{item.studentName}}</text>
+              <text class="muted small">{{item.purchasedText}} · {{item.minutesText}} 课时</text>
+            </view>
+            <text class="tag">{{item.hasPendingCancel ? '撤销待确认' : '已入账'}}</text>
+          </view>
+          <text wx:if="{{item.note}}" class="muted small">{{item.note}}</text>
+          <view class="actions single">
+            <button class="action-btn reject" disabled="{{item.hasPendingCancel}}" data-id="{{item.id}}" bindtap="requestCancelPackage">
+              {{item.hasPendingCancel ? '等待学生确认' : '申请撤销'}}
+            </button>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">暂无老师添加记录</view>
+  </view>
+
+  <view wx:if="{{role === 'teacher'}}" class="section panel">
+    <view class="section-title">待确认入账申请</view>
+    <block wx:if="{{pendingPackageRequests.length}}">
+      <block wx:for="{{pendingPackageRequests}}" wx:key="id">
+        <view class="package-request">
+          <view class="row">
+            <text class="request-title">{{item.studentName}}</text>
+            <text class="tag">20课时</text>
+          </view>
+          <text class="muted small">{{item.createdText}} · {{item.note}}</text>
+          <view class="actions">
+            <button class="action-btn reject" data-id="{{item.id}}" bindtap="rejectPackage">驳回</button>
+            <button class="action-btn approve" data-id="{{item.id}}" bindtap="approvePackage">确认入账</button>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">暂无待确认申请</view>
+  </view>
+
+  <view wx:if="{{role === 'student'}}" class="section panel">
+    <view class="section-title">入账申请记录</view>
+    <block wx:if="{{packageRequests.length}}">
+      <block wx:for="{{packageRequests}}" wx:key="id">
+        <view class="request-history">
+          <view class="row">
+            <text>{{item.createdText}}</text>
+            <text class="status {{item.status}}">{{item.statusText}}</text>
+          </view>
+          <text class="muted small">{{item.note}}</text>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">暂无入账申请记录</view>
+  </view>
+
+  <view wx:if="{{role === 'student'}}" class="section panel">
+    <view class="section-title">课时包撤销记录</view>
+    <block wx:if="{{packageCancelRequests.length}}">
+      <block wx:for="{{packageCancelRequests}}" wx:key="id">
+        <view class="request-history">
+          <view class="row">
+            <text>{{item.createdText}}</text>
+            <text class="status {{item.status}}">{{item.statusText}}</text>
+          </view>
+          <text class="muted small">{{item.packageTitle}} · {{item.reason}}</text>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">暂无课时包撤销记录</view>
+  </view>
+
+</view>

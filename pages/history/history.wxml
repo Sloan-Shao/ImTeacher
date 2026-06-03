@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="panel summary">
+    <view>
+      <text class="muted small">累计完成课程</text>
+      <view class="title">{{sessionCount}} 次</view>
+    </view>
+    <view>
+      <text class="muted small">累计扣除</text>
+      <view class="title">{{usedHours}} 课时</view>
+    </view>
+  </view>
+
+  <view class="section panel">
+    <view class="section-title">历史明细</view>
+    <block wx:if="{{sessions.length}}">
+      <block wx:for="{{sessions}}" wx:key="id">
+        <view class="item">
+          <view class="row">
+            <text class="item-title">{{item.startText}}</text>
+            <text class="tag">{{item.statusText}}</text>
+          </view>
+          <view class="meta">
+            <text>下课：{{item.endText}}</text>
+            <text>上课：{{item.durationText}}</text>
+            <text>扣除：{{item.deductedHours}} 课时</text>
+          </view>
+          <view wx:if="{{item.note}}" class="note">{{item.note}}</view>
+          <view wx:if="{{role === 'teacher' && item.status === 'pending_confirm'}}" class="actions">
+            <button class="action-btn reject" data-id="{{item.id}}" bindtap="rejectSession">作废</button>
+            <button class="action-btn approve" data-id="{{item.id}}" bindtap="confirmSession">确认扣课</button>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">暂无课程记录</view>
+  </view>
+
+  <view class="section panel">
+    <view class="section-title">余额流水</view>
+    <block wx:if="{{balanceLogs.length}}">
+      <block wx:for="{{balanceLogs}}" wx:key="id">
+        <view class="log-item">
+          <view class="row">
+            <view>
+              <view class="item-title">{{item.typeText}}</view>
+              <text class="muted small">{{item.createdText}}</text>
+            </view>
+            <text class="change {{item.isCredit ? 'success' : 'danger'}}">{{item.changeText}}</text>
+          </view>
+          <view class="meta">
+            <text>变化前：{{item.beforeHours}} 课时</text>
+            <text>变化后：{{item.afterHours}} 课时</text>
+            <text wx:if="{{item.note}}">说明：{{item.note}}</text>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">暂无余额流水</view>
+  </view>
+</view>

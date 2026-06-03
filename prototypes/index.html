@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课时管家小程序原型图</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">ImTeacher Mini Program Prototype</p>
+      <h1>课时管家原型图</h1>
+      <p class="subtitle">围绕课时透明、预约时段池、签到下课、补签、课时包入账和老师确认扣课设计。</p>
+    </div>
+    <div class="legend">
+      <span><i class="dot student"></i>学生端</span>
+      <span><i class="dot teacher"></i>老师端</span>
+      <span><i class="dot shared"></i>已隐藏共用/学生页</span>
+    </div>
+  </header>
+
+  <main class="board">
+    <section class="flow">
+      <h2>核心流程</h2>
+      <div class="flow-grid">
+        <div>老师发布可预约时段</div>
+        <div>学生选择可约/专属时段</div>
+        <div>老师确认预约</div>
+        <div>学生签到与下课</div>
+        <div>老师确认扣课</div>
+        <div>双方查看余额流水</div>
+      </div>
+    </section>
+
+    <section class="screens">
+      <div class="route-group">
+        <div>
+          <span>教师端流程</span>
+          <h2>首次使用</h2>
+        </div>
+        <p>老师第一次进入小程序时，从登录、授权到创建课堂和生成邀请码。</p>
+      </div>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">首次使用 -> 微信登录</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>登录与身份</strong>
+        </div>
+        <div class="login-brand">
+          <b>课时管家</b>
+          <span>请使用微信授权登录</span>
+        </div>
+        <button class="primary">微信一键登录</button>
+        <div class="section-title">当前身份</div>
+        <div class="role-card selected">
+          <b>我是老师</b>
+          <p>先创建课堂，再邀请学生加入</p>
+        </div>
+        <p class="hint">老师登录后只进入老师端，不在实际界面切换学生视角。</p>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">首次使用 -> 通知授权</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>通知授权</strong>
+        </div>
+        <div class="permission-card">
+          <b>开启微信服务通知</b>
+          <p>用于接收预约确认、低课时提醒、补签结果和异常未下课提醒。</p>
+        </div>
+        <div class="notify-list">
+          <div><span>预约确认</span><b>建议开启</b></div>
+          <div><span>课时不足</span><b>建议开启</b></div>
+          <div><span>补签结果</span><b>建议开启</b></div>
+          <div><span>异常未下课</span><b>老师端</b></div>
+        </div>
+        <button class="primary">允许通知</button>
+        <button>暂不开启</button>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">首次使用 -> 创建课堂</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>创建课堂</strong>
+        </div>
+        <div class="setup-step">1 / 3 创建你的课堂组织</div>
+        <label class="field">
+          <span>课堂名称</span>
+          <input value="林老师一对一课堂">
+        </label>
+        <label class="field">
+          <span>老师显示名称</span>
+          <input value="林老师">
+        </label>
+        <label class="field">
+          <span>联系方式备注</span>
+          <input value="微信联系">
+        </label>
+        <div class="notice">
+          <b>创建后会生成邀请码</b>
+          <span>学生必须通过邀请码或二维码申请加入。</span>
+        </div>
+        <button class="primary">创建课堂</button>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">创建课堂 -> 我的课堂</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>我的课堂</strong>
+        </div>
+        <div class="classroom-card">
+          <small>课堂名称</small>
+          <b>林老师一对一课堂</b>
+          <p>学生加入后，双方才能看到预约、课时、补签和流水信息。</p>
+        </div>
+        <div class="invite-box">
+          <span>课堂邀请码</span>
+          <b>LIN2026</b>
+          <p>可复制给学生，或让学生扫码加入。</p>
+        </div>
+        <div class="qr-box">课堂二维码</div>
+        <button class="primary">分享给学生</button>
+      </article>
+
+      <div class="route-group">
+        <div>
+          <span>教师端流程</span>
+          <h2>首页与总入口</h2>
+        </div>
+        <p>老师日常进入首页后，先看学生数、待处理数，再选择具体入口。</p>
+      </div>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">登录后默认进入 -> 首页</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>首页</strong>
+        </div>
+        <div class="teacher-home-hero">
+          <div>
+            <small>当前老师</small>
+            <h3>林老师</h3>
+          </div>
+          <span class="pill">LIN2026</span>
+        </div>
+        <div class="teacher-metrics">
+          <div>
+            <b>12</b>
+            <span>学生总数</span>
+          </div>
+          <div>
+            <b>5</b>
+            <span>待处理</span>
+            <em>入口 A</em>
+          </div>
+        </div>
+        <div class="teacher-actions">
+          <div class="teacher-action primary">
+            <span class="entry-tag">入口 C</span>
+            <b>排课时段</b>
+            <p>批量设置未来一到两周可约时间</p>
+          </div>
+          <div class="teacher-action">
+            <span class="entry-tag">入口 B</span>
+            <b>学生管理</b>
+            <p>查看每位学生自己的剩余课时</p>
+          </div>
+          <div class="teacher-action">
+            <span class="entry-tag">入口 E</span>
+            <b>课时流水</b>
+            <p>查看扣课、入账和余额变化记录</p>
+          </div>
+          <div class="teacher-action">
+            <span class="entry-tag">入口 D</span>
+            <b>课堂管理</b>
+            <p>邀请码、加入申请、入账申请</p>
+          </div>
+        </div>
+        <div class="todo-list">
+          <div>
+            <div class="section-title">待办事项</div>
+            <p>2 条预约、1 条扣课、1 条入账</p>
+          </div>
+          <div class="todo-badge">
+            <span class="entry-tag">入口 A</span>
+            <b>5</b>
+            <span>条</span>
+          </div>
+        </div>
+        <div class="low-student-list">
+          <div class="section-title">低课时学生</div>
+          <div class="low-student">
+            <div><b>王同学</b><p>一周内可能需要续课</p></div>
+            <span>1.50 课时</span>
+          </div>
+          <div class="low-student">
+            <div><b>陈同学</b><p>低于 2 课时提醒</p></div>
+            <span>1.75 课时</span>
+          </div>
+        </div>
+        <div class="invite-strip">
+          <span>课堂邀请码</span>
+          <b>LIN2026</b>
+        </div>
+      </article>
+
+      <div class="route-group">
+        <div>
+          <span>教师端流程</span>
+          <h2>入口 A：首页 -> 待办事项</h2>
+        </div>
+        <p>从首页的待处理数字或待办事项卡片进入，继续处理各类审批。</p>
+      </div>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">首页 -> 待办事项</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>待办事项</strong>
+        </div>
+        <div class="teacher-home-hero">
+          <div>
+            <small>老师待处理</small>
+            <h3>待办事项</h3>
+          </div>
+          <span class="pill">5 条</span>
+        </div>
+        <div class="todo-detail-list">
+          <div class="todo-detail-row">
+            <div><b>预约确认</b><p>学生提交的新预约、改约或取消申请</p></div>
+            <span>2 条</span>
+          </div>
+          <div class="todo-detail-row">
+            <div><b>确认扣课</b><p>学生下课后生成的待确认扣课记录</p></div>
+            <span>1 条</span>
+          </div>
+          <div class="todo-detail-row">
+            <div><b>入账确认</b><p>学生线下购买课时包后的入账申请</p></div>
+            <span>1 条</span>
+          </div>
+          <div class="todo-detail-row">
+            <div><b>加入申请</b><p>学生通过邀请码申请加入课堂</p></div>
+            <span>1 条</span>
+          </div>
+          <div class="todo-detail-row">
+            <div><b>补签审批</b><p>忘记签到或下课后的补签申请</p></div>
+            <span>0 条</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">待办事项 -> 预约确认 -> 预约详情</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>预约详情</strong>
+        </div>
+        <div class="detail-head">
+          <b>5月22日 18:30-19:30</b>
+          <span class="pill">待老师确认</span>
+        </div>
+        <div class="info-list">
+          <div><span>学生</span><b>陈同学</b></div>
+          <div><span>时段来源</span><b>公开可约</b></div>
+          <div><span>提交时间</span><b>5月19日 14:20</b></div>
+        </div>
+        <label class="field">
+          <span>预约备注</span>
+          <textarea>希望预约这个时间上课。</textarea>
+        </label>
+        <div class="approval-actions">
+          <button>拒绝预约</button>
+          <button class="primary small-btn">确认预约</button>
+        </div>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">待办事项 -> 入账确认 -> 入账详情</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>入账详情</strong>
+        </div>
+        <div class="detail-head">
+          <b>20 课时包</b>
+          <span class="pill">待确认</span>
+        </div>
+        <div class="info-list">
+          <div><span>学生</span><b>陈同学</b></div>
+          <div><span>申请时间</span><b>5月19日 14:10</b></div>
+          <div><span>入账课时</span><b>20.00</b></div>
+        </div>
+        <div class="voucher">微信转账凭证预览</div>
+        <label class="field">
+          <span>老师备注</span>
+          <textarea>已核对微信转账。</textarea>
+        </label>
+        <div class="approval-actions">
+          <button>驳回</button>
+          <button class="primary small-btn">确认入账</button>
+        </div>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">待办事项 -> 补签审批 -> 补签详情</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>补签详情</strong>
+        </div>
+        <div class="detail-head">
+          <b>补签申请</b>
+          <span class="pill">待审批</span>
+        </div>
+        <div class="info-list">
+          <div><span>上课时间</span><b>18:30-20:00</b></div>
+          <div><span>系统计算</span><b>90 分钟</b></div>
+          <div><span>预计扣课</span><b>1.50 课时</b></div>
+        </div>
+        <label class="field">
+          <span>学生说明</span>
+          <textarea>下课后忘记点击下课，请老师确认。</textarea>
+        </label>
+        <div class="approval-actions">
+          <button>驳回</button>
+          <button class="primary small-btn">通过并扣课</button>
+        </div>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">待办事项 -> 加入申请</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>加入申请</strong>
+        </div>
+        <div class="approval">
+          <b>陈同学申请加入</b>
+          <p>通过邀请码 LIN2026 提交，等待老师确认。</p>
+          <div><button>拒绝</button><button class="primary small-btn">通过</button></div>
+        </div>
+        <div class="approval">
+          <b>李同学申请加入</b>
+          <p>备注：已和老师微信沟通过。</p>
+          <div><button>拒绝</button><button class="primary small-btn">通过</button></div>
+        </div>
+        <p class="hint">通过后自动建立老师-学生关系，学生可见课堂信息。</p>
+      </article>
+
+      <div class="route-group">
+        <div>
+          <span>教师端流程</span>
+          <h2>入口 B：首页 -> 学生管理</h2>
+        </div>
+        <p>从首页学生管理入口进入，查看学生列表、学生详情和学生设置。</p>
+      </div>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">首页 -> 学生管理 -> 学生列表</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>学生列表</strong>
+        </div>
+        <div class="search-box">搜索学生姓名</div>
+        <div class="student-card urgent">
+          <div>
+            <b>陈同学</b>
+            <p>剩余 1.75 课时，需要提醒</p>
+          </div>
+          <span>低课时</span>
+        </div>
+        <div class="student-card">
+          <div>
+            <b>李同学</b>
+            <p>剩余 8.50 课时，周二固定课</p>
+          </div>
+          <span>正常</span>
+        </div>
+        <div class="student-card">
+          <div>
+            <b>王同学</b>
+            <p>待确认入账 1 条</p>
+          </div>
+          <span>待处理</span>
+        </div>
+        <button class="primary">添加学生</button>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">学生列表 -> 学生详情</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>学生详情</strong>
+        </div>
+        <div class="profile">
+          <b>陈同学</b>
+          <span>一对一学生</span>
+        </div>
+        <div class="balance compact">
+          <small>剩余课时</small>
+          <b>12.25</b>
+          <div class="bar"><i style="width:61%"></i></div>
+        </div>
+        <div class="info-list">
+          <div><span>固定时段</span><b>周三 19:00</b></div>
+          <div><span>本月已上</span><b>6.25 课时</b></div>
+          <div><span>最近补签</span><b>1 条待审</b></div>
+        </div>
+        <button class="primary">主动添加 20 课时包</button>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">学生详情 -> 编辑学生</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>编辑学生</strong>
+        </div>
+        <div class="profile">
+          <b>陈同学</b>
+          <span>已加入课堂</span>
+        </div>
+        <label class="field">
+          <span>老师备注名</span>
+          <input value="陈同学">
+        </label>
+        <label class="field">
+          <span>常用上课习惯</span>
+          <textarea>偏好周三晚上，通常一次 1.5 小时。</textarea>
+        </label>
+        <div class="settings-row">
+          <div><b>启用该学生</b><p>关闭后学生不能继续预约</p></div>
+          <span class="switch on"></span>
+        </div>
+        <button class="primary">保存学生设置</button>
+      </article>
+
+      <div class="route-group">
+        <div>
+          <span>教师端流程</span>
+          <h2>入口 C：首页 -> 排课时段</h2>
+        </div>
+        <p>从首页排课时段入口进入，先查看时段概览，再选择批量设置或查看预约日历。</p>
+      </div>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">首页 -> 排课时段</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>排课时段</strong>
+        </div>
+        <div class="teacher-home-hero">
+          <div>
+            <small>未来 14 天</small>
+            <h3>可约时段管理</h3>
+          </div>
+          <span class="pill">18 个</span>
+        </div>
+        <div class="schedule-actions">
+          <div class="schedule-action primary">
+            <b>批量设置</b>
+            <p>按周、日期、半天或整天快速生成时段</p>
+          </div>
+          <div class="schedule-action">
+            <b>预约日历</b>
+            <p>查看固定学生、公开可约和已预约状态</p>
+          </div>
+        </div>
+        <div class="schedule-summary">
+          <div><span>公开可约</span><b>9</b></div>
+          <div><span>固定学生</span><b>6</b></div>
+          <div><span>已预约</span><b>3</b></div>
+        </div>
+        <div class="slot booked">
+          <div class="split"><b>今天 19:00-20:30</b><span>固定</span></div>
+          <p>陈同学专属时段</p>
+        </div>
+        <div class="slot">
+          <div class="split"><b>周五 18:30-19:30</b><span>公开</span></div>
+          <p>所有学生可预约</p>
+        </div>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">排课时段 -> 批量设置</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>批量设置可约时段</strong>
+        </div>
+        <div class="segmented">
+          <span class="on">未来 1 周</span>
+          <span>未来 2 周</span>
+        </div>
+        <div class="week-grid">
+          <span class="on">一</span><span class="on">二</span><span class="on">三</span><span class="on">四</span>
+          <span class="on">五</span><span>六</span><span>日</span>
+        </div>
+        <div class="part-row">
+          <span class="on">全天</span><span>上午</span><span>下午</span><span>晚上</span>
+        </div>
+        <div class="time-pair">
+          <input value="09:00">
+          <input value="21:00">
+        </div>
+        <div class="segmented">
+          <span>公开可约</span>
+          <span class="on">专属学生</span>
+        </div>
+        <label class="select-field">
+          <span>选择学生</span>
+          <select>
+            <option>陈同学</option>
+            <option>李同学</option>
+            <option>王同学</option>
+          </select>
+        </label>
+        <div class="preview-card">
+          将生成 5 个时段<br>
+          周一至周五 09:00-21:00 · 专属陈同学
+        </div>
+        <button class="primary">发布时段</button>
+        <div class="slot booked">
+          <div class="split"><b>周三晚固定课</b><span>已占用</span></div>
+          <p>专属：陈同学</p>
+        </div>
+        <div class="slot">
+          <div class="split"><b>周五开放时段</b><span>可预约</span></div>
+          <p>公开可约</p>
+        </div>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">排课时段 -> 预约日历</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>学生预约日历</strong>
+        </div>
+        <div class="calendar-head">
+          <button>上周</button>
+          <b>5月20日 - 5月26日</b>
+          <button>下周</button>
+        </div>
+        <div class="calendar-grid">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+          <div></div><div class="busy"></div><div class="fixed"></div><div></div><div class="open"></div><div></div><div></div>
+        </div>
+        <div class="legend-list">
+          <span><i class="mini fixed"></i>固定学生</span>
+          <span><i class="mini open"></i>公开可约</span>
+          <span><i class="mini busy"></i>已预约</span>
+        </div>
+        <div class="record pending">
+          <div class="split"><b>周三 19:00-20:30</b><span>固定</span></div>
+          <p>陈同学专属时段</p>
+        </div>
+      </article>
+
+      <div class="route-group">
+        <div>
+          <span>教师端流程</span>
+          <h2>入口 D：首页 -> 课堂管理</h2>
+        </div>
+        <p>从首页课堂管理入口进入，管理邀请码、加入申请和课堂成员。</p>
+      </div>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">首页 -> 课堂管理 -> 我的课堂</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>我的课堂</strong>
+        </div>
+        <div class="classroom-card">
+          <small>课堂名称</small>
+          <b>林老师一对一课堂</b>
+          <p>学生加入后，双方才能看到预约、课时、补签和流水信息。</p>
+        </div>
+        <div class="invite-box">
+          <span>课堂邀请码</span>
+          <b>LIN2026</b>
+          <p>可复制给学生，或让学生扫码加入。</p>
+        </div>
+        <div class="qr-box">课堂二维码</div>
+        <button class="primary">分享给学生</button>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">课堂管理 -> 课堂成员</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>课堂成员</strong>
+        </div>
+        <div class="invite-box compact">
+          <span>课堂邀请码</span>
+          <b>LIN2026</b>
+        </div>
+        <div class="member-row">
+          <div><b>陈同学</b><p>已加入 · 剩余 12.25 课时</p></div>
+          <button>移除</button>
+        </div>
+        <div class="member-row">
+          <div><b>李同学</b><p>已加入 · 剩余 8.50 课时</p></div>
+          <button>移除</button>
+        </div>
+        <div class="approval">
+          <b>王同学申请加入</b>
+          <p>等待老师确认</p>
+          <div><button>拒绝</button><button class="primary small-btn">通过</button></div>
+        </div>
+        <button class="primary">重新生成邀请码</button>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">课堂管理 -> 加入申请</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>加入申请</strong>
+        </div>
+        <div class="approval">
+          <b>陈同学申请加入</b>
+          <p>通过邀请码 LIN2026 提交，等待老师确认。</p>
+          <div><button>拒绝</button><button class="primary small-btn">通过</button></div>
+        </div>
+        <div class="approval">
+          <b>李同学申请加入</b>
+          <p>备注：已和老师微信沟通过。</p>
+          <div><button>拒绝</button><button class="primary small-btn">通过</button></div>
+        </div>
+        <p class="hint">通过后自动建立老师-学生关系，学生可见课堂信息。</p>
+      </article>
+
+      <div class="route-group">
+        <div>
+          <span>教师端流程</span>
+          <h2>入口 E：首页 -> 课时流水</h2>
+        </div>
+        <p>从首页课时流水入口进入，查看上课记录、余额变化和异常处理。</p>
+      </div>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">首页 -> 课时流水 -> 上课记录</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>上课记录</strong>
+        </div>
+        <div class="tabs">
+          <span class="on">课程</span>
+          <span>待确认</span>
+        </div>
+        <div class="record pending">
+          <div class="split"><b>5月20日 上课记录</b><span>待确认</span></div>
+          <p>上课 88 分钟，待老师确认扣课</p>
+        </div>
+        <div class="record">
+          <div class="split"><b>5月12日 补签扣课</b><span>-1.50</span></div>
+          <p>变化前 13.75，变化后 12.25</p>
+        </div>
+        <div class="record credit">
+          <div class="split"><b>课时包入账</b><span>+20.00</span></div>
+          <p>老师确认微信转账后入账</p>
+        </div>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">首页 -> 课时流水 -> 余额流水</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>余额流水</strong>
+        </div>
+        <div class="balance compact">
+          <small>当前剩余课时</small>
+          <b>12.25</b>
+          <div class="bar"><i style="width:61%"></i></div>
+        </div>
+        <div class="ledger-row credit">
+          <div>
+            <b>课时包入账</b>
+            <p>老师确认微信转账后入账</p>
+          </div>
+          <strong>+20.00</strong>
+        </div>
+        <div class="ledger-meta">
+          <span>变化前 0.00</span>
+          <span>变化后 20.00</span>
+        </div>
+        <div class="ledger-row debit">
+          <div>
+            <b>老师确认扣课</b>
+            <p>5月20日 19:00-20:28</p>
+          </div>
+          <strong>-1.47</strong>
+        </div>
+        <div class="ledger-meta">
+          <span>变化前 13.72</span>
+          <span>变化后 12.25</span>
+        </div>
+        <div class="ledger-row debit">
+          <div>
+            <b>补签扣课</b>
+            <p>老师审批补签后生成</p>
+          </div>
+          <strong>-1.50</strong>
+        </div>
+        <div class="ledger-meta">
+          <span>变化前 15.22</span>
+          <span>变化后 13.72</span>
+        </div>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">异常提醒 -> 异常处理</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>异常处理</strong>
+        </div>
+        <div class="warning-card">
+          <b>上课时长异常</b>
+          <p>学生已签到 4 小时 18 分钟，可能忘记点击下课。</p>
+        </div>
+        <div class="info-list">
+          <div><span>签到时间</span><b>14:00</b></div>
+          <div><span>当前时间</span><b>18:18</b></div>
+          <div><span>建议操作</span><b>确认实际下课</b></div>
+        </div>
+        <label class="field">
+          <span>实际下课时间</span>
+          <input value="2026-05-19 15:30">
+        </label>
+        <div class="approval-actions">
+          <button>暂不处理</button>
+          <button class="primary small-btn">确认下课</button>
+        </div>
+      </article>
+
+      <div class="route-group">
+        <div>
+          <span>教师端流程</span>
+          <h2>辅助页面</h2>
+        </div>
+        <p>设置和空状态不是首页主流程，但用于说明边界状态。</p>
+      </div>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">我的 -> 设置</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>设置</strong>
+        </div>
+        <div class="settings-row">
+          <div><b>微信通知</b><p>预约确认、低课时、补签结果</p></div>
+          <span class="switch on"></span>
+        </div>
+        <div class="settings-row">
+          <div><b>低课时提醒</b><p>低于 2 课时提醒</p></div>
+          <span class="switch on"></span>
+        </div>
+        <div class="settings-row">
+          <div><b>异常上课提醒</b><p>超过 4 小时未下课</p></div>
+          <span class="switch"></span>
+        </div>
+        <button class="primary">保存设置</button>
+      </article>
+
+      <article class="phone teacher-screen">
+        <div class="phone-bar"></div>
+        <div class="route-chip">无数据时 -> 空状态</div>
+        <div class="screen-head">
+          <span>老师端</span>
+          <strong>空状态</strong>
+        </div>
+        <div class="empty-state">
+          <b>暂无可预约时段</b>
+          <p>老师还没有发布未来一到两周的可预约时段。</p>
+          <button class="primary">刷新</button>
+        </div>
+        <div class="empty-state subtle">
+          <b>暂无流水</b>
+          <p>课时包入账或扣课后会自动生成记录。</p>
+        </div>
+      </article>
+
+      <!-- 隐藏的学生端/非教师端页面，保留供后续恢复。 -->
+      <!-- TEACHER_VIEW_HIDDEN_START: 学生签到/下课页暂时不在老师端原型展示
+
+      <article class="phone shared-screen">
+        <div class="phone-bar"></div>
+        <div class="screen-head">
+          <span>共用</span>
+          <strong>签到下课</strong>
+        </div>
+        <div class="status-card active">
+          <small>当前状态</small>
+          <h3>正在上课</h3>
+          <span>已签到 52 分钟</span>
+        </div>
+        <div class="info-list">
+          <div><span>签到时间</span><b>19:02</b></div>
+          <div><span>预计扣课</span><b>0.87 课时</b></div>
+          <div><span>规则</span><b>按分钟计算</b></div>
+        </div>
+        <label class="field">
+          <span>本次课程备注</span>
+          <textarea>本次上课记录。</textarea>
+        </label>
+        <button class="primary">下课，提交老师确认</button>
+        <p class="hint">下课后进入待确认，不立即扣课。</p>
+      </article>
+      TEACHER_VIEW_HIDDEN_END -->
+
+      <!-- STUDENT_PROTOTYPE_HIDDEN_START screen=1
+      <article class="phone student-screen">
+        <div class="phone-bar"></div>
+        <div class="screen-head">
+          <span>学生端</span>
+          <strong>首页</strong>
+        </div>
+        <div class="hero-card">
+          <div>
+            <small>当前学生</small>
+            <h3>陈同学</h3>
+          </div>
+          <span class="pill">剩余 12.25 课时</span>
+        </div>
+        <div class="balance">
+          <small>课时余额</small>
+          <b>12.25</b>
+          <div class="bar"><i style="width:61%"></i></div>
+          <div class="split"><span>总计 20</span><span>已用 7.75</span></div>
+        </div>
+        <div class="notice low">
+          <b>课时偏低提醒</b>
+          <span>低于 2 课时时提示提交入账申请。</span>
+        </div>
+        <div class="next-class">
+          <small>下一节课</small>
+          <b>可预约时段</b>
+          <span>5月20日 19:00-20:30</span>
+        </div>
+        <div class="quick-grid">
+          <button>签到上课</button>
+          <button>预约课程</button>
+          <button>申请补签</button>
+          <button>课时入账</button>
+        </div>
+      </article>
+      STUDENT_PROTOTYPE_HIDDEN_END -->
+
+      <!-- STUDENT_PROTOTYPE_HIDDEN_START screen=2
+      <article class="phone student-screen">
+        <div class="phone-bar"></div>
+        <div class="screen-head">
+          <span>学生端</span>
+          <strong>选择可预约时段</strong>
+        </div>
+        <div class="section-title">可预约时段</div>
+        <div class="slot selected">
+          <div class="split">
+            <b>固定可约时段</b>
+            <span class="pill">专属</span>
+          </div>
+          <p>5月20日 19:00-20:30</p>
+          <small>固定给陈同学，其他学生不可见/不可约</small>
+        </div>
+        <div class="slot">
+          <div class="split">
+          <b>可预约时段</b>
+            <span class="pill neutral">公开</span>
+          </div>
+          <p>5月22日 18:30-19:30</p>
+          <small>所有学生可约，先约先占用</small>
+        </div>
+        <label class="field">
+          <span>预约备注</span>
+          <textarea>希望预约这个时间上课。</textarea>
+        </label>
+        <button class="primary">提交预约申请</button>
+      </article>
+      STUDENT_PROTOTYPE_HIDDEN_END -->
+
+      <!-- STUDENT_PROTOTYPE_HIDDEN_START screen=3
+      <article class="phone student-screen">
+        <div class="phone-bar"></div>
+        <div class="screen-head">
+          <span>学生端</span>
+          <strong>课时包入账申请</strong>
+        </div>
+        <div class="section-title">提交入账申请</div>
+        <label class="field">
+          <span>付款说明</span>
+          <textarea>5月19日微信转账，20课时包。</textarea>
+        </label>
+        <div class="upload-box">上传转账截图/收据，可选</div>
+        <button class="primary">提交给老师确认</button>
+        <div class="record pending">
+          <div class="split"><b>20课时包</b><span>待确认</span></div>
+          <p>微信转账后提交入账申请</p>
+        </div>
+      </article>
+      STUDENT_PROTOTYPE_HIDDEN_END -->
+
+      <!-- STUDENT_PROTOTYPE_HIDDEN_START screen=4
+      <article class="phone student-screen">
+        <div class="phone-bar"></div>
+        <div class="screen-head">
+          <span>学生端</span>
+          <strong>补签申请</strong>
+        </div>
+        <label class="field">
+          <span>开始时间</span>
+          <input value="2026-05-19 18:30">
+        </label>
+        <label class="field">
+          <span>结束时间</span>
+          <input value="2026-05-19 20:00">
+        </label>
+        <label class="field">
+          <span>补签原因</span>
+          <textarea>下课后忘记点击下课，请老师确认。</textarea>
+        </label>
+        <div class="calc">系统预计：90 分钟 / 1.50 课时</div>
+        <button class="primary">提交补签申请</button>
+      </article>
+      STUDENT_PROTOTYPE_HIDDEN_END -->
+
+      <!-- STUDENT_PROTOTYPE_HIDDEN_START screen=5
+      <article class="phone student-screen">
+        <div class="phone-bar"></div>
+        <div class="screen-head">
+          <span>学生端</span>
+          <strong>加入课堂</strong>
+        </div>
+        <div class="classroom-card">
+          <small>当前状态</small>
+          <b>尚未加入课堂</b>
+          <p>加入老师课堂后，才能预约老师时段并查看课时余额。</p>
+        </div>
+        <label class="field">
+          <span>课堂邀请码</span>
+          <input value="LIN2026">
+        </label>
+        <button class="primary">申请加入课堂</button>
+        <div class="record pending">
+          <div class="split"><b>林老师一对一课堂</b><span>待老师确认</span></div>
+          <p>申请提交后，老师通过才建立关系。</p>
+        </div>
+      </article>
+      STUDENT_PROTOTYPE_HIDDEN_END -->
+
+      <!-- STUDENT_PROTOTYPE_HIDDEN_START screen=6
+      <article class="phone student-screen">
+        <div class="phone-bar"></div>
+        <div class="screen-head">
+          <span>学生端</span>
+          <strong>未加入课堂</strong>
+        </div>
+        <div class="blocked-state">
+          <b>还不能使用课时功能</b>
+          <p>你需要先加入老师创建的课堂。老师通过后，才能看到预约、课时余额和上课记录。</p>
+        </div>
+        <button class="primary">输入邀请码加入</button>
+        <button>扫描老师二维码</button>
+        <div class="info-list">
+          <div><span>可用功能</span><b>申请加入</b></div>
+          <div><span>暂不可用</span><b>预约/签到/课时</b></div>
+        </div>
+      </article>
+      STUDENT_PROTOTYPE_HIDDEN_END -->
+
+      <!-- STUDENT_PROTOTYPE_HIDDEN_START screen=7
+      <article class="phone student-screen">
+        <div class="phone-bar"></div>
+        <div class="screen-head">
+          <span>学生端</span>
+          <strong>学生资料</strong>
+        </div>
+        <div class="avatar">陈</div>
+        <label class="field">
+          <span>姓名</span>
+          <input value="陈同学">
+        </label>
+        <label class="field">
+          <span>手机号</span>
+          <input value="13900000000">
+        </label>
+        <label class="field">
+          <span>备注</span>
+          <textarea>可填写年级、常用上课时间等。</textarea>
+        </label>
+        <button class="primary">保存资料</button>
+      </article>
+      STUDENT_PROTOTYPE_HIDDEN_END -->
+    </section>
+  </main>
+</body>
+</html>
