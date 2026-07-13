@@ -1,6 +1,6 @@
 <view class="page">
   <block wx:if="{{role === 'teacher'}}">
-    <view class="panel hero-panel">
+    <view class="panel hero-panel js-teacher-appointments">
       <view>
         <text class="muted small">未来 14 天</text>
         <view class="title">排课时段</view>
@@ -216,7 +216,7 @@
   </block>
 
   <block wx:else>
-    <view class="panel">
+    <view class="panel js-student-appointments">
       <view class="section-title">选择可预约时段</view>
       <block wx:if="{{bookableSlots.length}}">
         <block wx:for="{{bookableSlots}}" wx:key="id">

@@ -1,6 +1,6 @@
 <view class="page">
   <block wx:if="{{role === 'teacher'}}">
-    <view class="panel status-panel">
+    <view class="panel status-panel js-teacher-session">
       <text class="muted small">教师课务</text>
       <view class="title">课务处理</view>
       <text class="muted">处理待确认扣课、补签审批和学生课时记录。</text>
@@ -43,7 +43,7 @@
   </block>
 
   <block wx:else>
-    <view class="panel status-panel">
+    <view class="panel status-panel js-student-session">
       <text class="muted small">当前状态</text>
       <view class="title">{{activeSession ? '正在上课' : '未开始上课'}}</view>
       <text class="muted">{{statusText}}</text>

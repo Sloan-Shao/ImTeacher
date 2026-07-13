@@ -1,5 +1,5 @@
 <view class="page">
-  <view wx:if="{{role === 'teacher'}}" class="panel">
+  <view wx:if="{{role === 'teacher'}}" class="panel js-teacher-profile">
     <view class="row">
       <view>
         <text class="muted small">课堂管理</text>
@@ -18,7 +18,7 @@
     </view>
   </view>
 
-  <view wx:else class="panel">
+  <view wx:else class="panel js-student-profile">
     <view class="row">
       <view>
         <text class="muted small">学生</text>
@@ -37,7 +37,7 @@
     </view>
   </view>
 
-  <view wx:if="{{role === 'teacher'}}" class="section panel">
+  <view wx:if="{{role === 'teacher'}}" class="section panel js-teacher-add-package">
     <view class="section-title">我的课堂</view>
     <view class="classroom-card">
       <text class="muted small">课堂名称</text>

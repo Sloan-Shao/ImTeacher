@@ -1,0 +1,30 @@
+<view class="page js-todo-list">
+  <view class="panel todo-list-head">
+    <view>
+      <text class="muted small">待办列表</text>
+      <view class="title">{{title}}</view>
+      <text class="muted small">点击列表项进入详情页处理。</text>
+    </view>
+    <view class="tag">{{items.length}} 条</view>
+  </view>
+
+  <view class="section panel">
+    <block wx:if="{{items.length}}">
+      <block wx:for="{{items}}" wx:key="id">
+        <view class="todo-card" data-id="{{item.id}}" bindtap="openTodoDetail">
+          <view class="row">
+            <view>
+              <view class="todo-title">{{item.title}}</view>
+              <view class="todo-meta">
+                <text>{{item.meta}}</text>
+                <text>{{item.desc}}</text>
+              </view>
+            </view>
+            <text class="todo-arrow">›</text>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">{{emptyText}}</view>
+  </view>
+</view>

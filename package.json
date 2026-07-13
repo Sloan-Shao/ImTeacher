@@ -1,0 +1,14 @@
+{
+  "name": "imteacher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Teacher and student course-hour management WeChat mini program",
+  "scripts": {
+    "check:teacher-ui": "node scripts/automation/check-teacher-ui.js",
+    "check:teacher-tabs": "node scripts/automation/check-teacher-tabs-structure.js",
+    "check": "npm run check:teacher-tabs"
+  },
+  "devDependencies": {
+    "miniprogram-automator": "^0.12.0"
+  }
+}

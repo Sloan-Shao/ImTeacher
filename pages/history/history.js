@@ -51,17 +51,5 @@ Page({
       sessions,
       balanceLogs
     });
-  },
-
-  confirmSession(event) {
-    store.confirmSession(event.currentTarget.dataset.id);
-    this.onShow();
-    wx.showToast({ title: "已确认扣课", icon: "success" });
-  },
-
-  rejectSession(event) {
-    store.rejectSession(event.currentTarget.dataset.id);
-    this.onShow();
-    wx.showToast({ title: "已作废", icon: "success" });
   }
 });

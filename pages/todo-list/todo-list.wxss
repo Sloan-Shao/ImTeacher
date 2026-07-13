@@ -1,0 +1,14 @@
+.todo-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+.todo-card {
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #e2e8f0;
+}
+.todo-card:last-child { border-bottom: 0; padding-bottom: 0; }
+.todo-title { margin-bottom: 8rpx; color: #0f172a; font-size: 30rpx; font-weight: 800; }
+.todo-meta { display: grid; gap: 6rpx; color: #64748b; font-size: 24rpx; }
+.todo-arrow { color: #2563eb; font-size: 40rpx; font-weight: 300; }

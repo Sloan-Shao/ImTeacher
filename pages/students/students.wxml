@@ -1,5 +1,17 @@
-<view class="page">
-  <view class="panel">
+﻿<view class="page js-teacher-students">
+  <view class="panel js-classroom-invite">
+    <view class="row">
+      <view>
+        <text class="muted small">课堂关系</text>
+        <view class="title">{{classroom.name}}</view>
+      </view>
+      <view class="tag">{{classroom.inviteCode}}</view>
+    </view>
+    <view class="invite-code">{{classroom.inviteCode}}</view>
+    <text class="muted small">学生通过邀请码申请加入课堂；加入申请在“待办”中处理。</text>
+  </view>
+
+  <view class="section panel">
     <view class="section-title">学生列表</view>
     <block wx:for="{{students}}" wx:key="id">
       <view class="student-card {{item.warningClass}}" data-id="{{item.id}}" bindtap="selectStudent">
@@ -25,7 +37,7 @@
     </view>
 
     <view class="form-field">
-      <text class="label">老师备注名</text>
+      <text class="label">学生备注名</text>
       <input class="input" value="{{editName}}" bindinput="onNameInput" />
     </view>
     <view class="form-field">
@@ -37,5 +49,56 @@
       <button class="action-btn reject" bindtap="removeStudent">移除学生</button>
       <button class="action-btn approve" bindtap="saveStudent">保存</button>
     </view>
+  </view>
+
+  <view class="section panel js-teacher-add-package">
+    <view class="section-title">为学生添加课时包</view>
+    <text class="muted small">学生已在线下完成付款后，老师选择对应学生并添加 20 课时包。</text>
+    <view class="warning-note">添加后老师不能直接删除；如误添加，需要发起撤销申请并由学生同意。</view>
+
+    <view class="form-field">
+      <text class="label">选择学生</text>
+      <picker range="{{students}}" range-key="name" value="{{selectedPackageStudentIndex}}" bindchange="onPackageStudentChange">
+        <view class="picker-field">
+          <text>{{selectedPackageStudentName || '请选择学生'}}</text>
+          <text>›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view wx:if="{{selectedPackageStudentId}}" class="student-balance-card">
+      <text>当前剩余</text>
+      <view>{{selectedPackageStudentHours}} 课时</view>
+    </view>
+
+    <textarea class="textarea package-note" placeholder="备注，例如：5月3日微信转账后老师手动入账" value="{{teacherPackageNote}}" bindinput="onTeacherPackageNoteInput" />
+
+    <view class="actions single">
+      <button class="action-btn approve" bindtap="addByTeacher">为该学生添加 20 课时包</button>
+    </view>
+  </view>
+
+  <view class="section panel">
+    <view class="section-title">老师添加记录</view>
+    <block wx:if="{{teacherAddedPackages.length}}">
+      <block wx:for="{{teacherAddedPackages}}" wx:key="id">
+        <view class="package-request">
+          <view class="row">
+            <view>
+              <text class="request-title">{{item.studentName}}</text>
+              <text class="muted small">{{item.purchasedText}} · {{item.minutesText}} 课时</text>
+            </view>
+            <text class="tag">{{item.hasPendingCancel ? '撤销待确认' : '已入账'}}</text>
+          </view>
+          <text wx:if="{{item.note}}" class="muted small">{{item.note}}</text>
+          <view class="actions single">
+            <button class="action-btn reject" disabled="{{item.hasPendingCancel}}" data-id="{{item.id}}" bindtap="requestCancelPackage">
+              {{item.hasPendingCancel ? '等待学生确认' : '申请撤销'}}
+            </button>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty">暂无老师添加记录</view>
   </view>
 </view>

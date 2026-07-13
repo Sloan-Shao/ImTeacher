@@ -2,6 +2,8 @@
   "pages": [
     "pages/dashboard/dashboard",
     "pages/todos/todos",
+    "pages/todo-detail/todo-detail",
+    "pages/todo-list/todo-list",
     "pages/teacher/teacher",
     "pages/students/students",
     "pages/appointments/appointments",
@@ -27,16 +29,16 @@
         "text": "首页"
       },
       {
-        "pagePath": "pages/session/session",
-        "text": "课务"
+        "pagePath": "pages/todos/todos",
+        "text": "待办"
       },
       {
         "pagePath": "pages/history/history",
         "text": "记录"
       },
       {
-        "pagePath": "pages/profile/profile",
-        "text": "管理"
+        "pagePath": "pages/students/students",
+        "text": "学生"
       }
     ]
   },

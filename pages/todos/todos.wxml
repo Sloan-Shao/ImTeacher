@@ -1,8 +1,9 @@
-<view class="page">
+<view class="page js-teacher-todos js-todo-overview">
   <view class="panel hero">
     <view>
-      <text class="muted small">老师待处理</text>
+      <text class="muted small">教师待处理</text>
       <view class="title">待办事项</view>
+      <text class="muted small">这里只显示统计和入口，具体处理进入列表和详情页完成。</text>
     </view>
     <view class="total-badge">
       <text>{{total}}</text>
@@ -11,17 +12,36 @@
   </view>
 
   <view class="section panel">
-    <block wx:for="{{items}}" wx:key="key">
-      <view class="todo-item" data-action="{{item.action}}" bindtap="openTodo">
-        <view>
-          <view class="todo-title">{{item.title}}</view>
-          <text class="muted small">{{item.desc}}</text>
-        </view>
-        <view class="todo-count {{item.count ? 'active' : ''}}">
-          <text>{{item.count}}</text>
-          <text>条</text>
-        </view>
+    <view class="section-title">待办分类</view>
+    <view class="todo-item js-todo-entry-appointments" data-type="appointments" bindtap="openTodoList">
+      <view><view class="todo-title">{{items[0].title}}</view><text class="muted small">{{items[0].desc}}</text></view>
+      <view class="todo-count {{items[0].count ? 'active' : ''}}"><text>{{items[0].count}}</text><text>条</text></view>
+    </view>
+    <view class="todo-item js-todo-entry-sessions" data-type="sessions" bindtap="openTodoList">
+      <view><view class="todo-title">{{items[1].title}}</view><text class="muted small">{{items[1].desc}}</text></view>
+      <view class="todo-count {{items[1].count ? 'active' : ''}}"><text>{{items[1].count}}</text><text>条</text></view>
+    </view>
+    <view class="todo-item js-todo-entry-makeups" data-type="makeups" bindtap="openTodoList">
+      <view><view class="todo-title">{{items[2].title}}</view><text class="muted small">{{items[2].desc}}</text></view>
+      <view class="todo-count {{items[2].count ? 'active' : ''}}"><text>{{items[2].count}}</text><text>条</text></view>
+    </view>
+    <view class="todo-item js-todo-entry-joins" data-type="joins" bindtap="openTodoList">
+      <view><view class="todo-title">{{items[3].title}}</view><text class="muted small">{{items[3].desc}}</text></view>
+      <view class="todo-count {{items[3].count ? 'active' : ''}}"><text>{{items[3].count}}</text><text>条</text></view>
+    </view>
+    <view class="todo-item js-todo-entry-packages" data-type="packages" bindtap="openTodoList">
+      <view><view class="todo-title">{{items[4].title}}</view><text class="muted small">{{items[4].desc}}</text></view>
+      <view class="todo-count {{items[4].count ? 'active' : ''}}"><text>{{items[4].count}}</text><text>条</text></view>
+    </view>
+  </view>
+
+  <view class="section panel js-todo-schedule" bindtap="goSchedule">
+    <view class="row">
+      <view>
+        <view class="section-title">排课时段管理</view>
+        <text class="muted small">设置可预约时段、指定学生时段、关闭或恢复时段。</text>
       </view>
-    </block>
+      <text class="link">去排课</text>
+    </view>
   </view>
 </view>

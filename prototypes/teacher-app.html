@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课时管家 · 教师端可点击原型</title>
+  <style>
+    :root {
+      --bg: #eef4ff;
+      --phone: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #2563eb;
+      --primary-weak: #eff6ff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --danger-weak: #fee2e2;
+      --shadow: 0 24px 80px rgba(15, 23, 42, .18);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top left, #dbeafe 0, transparent 36%), linear-gradient(135deg, #f8fafc, var(--bg));
+      color: var(--text);
+    }
+    .stage {
+      width: min(1180px, 100vw);
+      display: grid;
+      grid-template-columns: 360px minmax(320px, 1fr);
+      gap: 36px;
+      padding: 32px;
+      align-items: center;
+    }
+    .intro h1 { margin: 0 0 12px; font-size: 34px; letter-spacing: -.04em; }
+    .intro p { margin: 0 0 20px; color: var(--muted); line-height: 1.7; }
+    .flow-card {
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(148, 163, 184, .28);
+      border-radius: 24px;
+      padding: 20px;
+      backdrop-filter: blur(14px);
+    }
+    .flow-card b { display: block; margin-bottom: 12px; }
+    .flow-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .flow-list li { display: flex; gap: 10px; color: #334155; font-size: 14px; }
+    .flow-list span { flex: 0 0 22px; height: 22px; border-radius: 999px; display: grid; place-items: center; background: var(--primary); color: #fff; font-size: 12px; }
+    .phone {
+      width: 390px;
+      height: 812px;
+      margin: auto;
+      border: 10px solid #111827;
+      border-radius: 42px;
+      overflow: hidden;
+      background: var(--phone);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .statusbar {
+      height: 34px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      padding: 0 22px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f8fafc;
+    }
+    .nav {
+      height: 52px;
+      display: grid;
+      grid-template-columns: 48px 1fr 48px;
+      align-items: center;
+      padding: 0 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav button, .icon-btn {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    .nav-title { text-align: center; font-weight: 800; }
+    .content {
+      height: calc(100% - 34px - 52px - 74px);
+      overflow-y: auto;
+      padding: 18px 16px 28px;
+      scroll-behavior: smooth;
+    }
+    .content::-webkit-scrollbar { width: 0; }
+    .tabbar {
+      height: 74px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+    .tab {
+      border: 0;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 3px;
+      color: #64748b;
+      font-size: 12px;
+      cursor: pointer;
+      min-height: 64px;
+    }
+    .tab svg { width: 22px; height: 22px; stroke-width: 2; }
+    .tab.active { color: var(--primary); font-weight: 800; }
+    .hero {
+      padding: 18px;
+      border-radius: 22px;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8 55%, #0f172a);
+      box-shadow: 0 16px 28px rgba(37,99,235,.25);
+    }
+    .hero small, .muted { color: var(--muted); }
+    .hero small { color: rgba(255,255,255,.78); }
+    .hero h2 { margin: 6px 0 0; font-size: 24px; }
+    .hero-row, .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--primary-weak);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hero .pill { background: rgba(255,255,255,.18); color: #fff; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .metric, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .metric b { display: block; font-size: 28px; color: var(--primary); line-height: 1; }
+    .metric span { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .section { margin-top: 14px; }
+    .section-title { margin: 0 0 10px; font-weight: 900; font-size: 16px; }
+    .clickable { cursor: pointer; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+    .clickable:active { transform: scale(.98); }
+    .todo-entry { border-color: rgba(37,99,235,.28); background: linear-gradient(180deg, #fff, #f8fbff); }
+    .badge { min-width: 54px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: var(--primary-weak); color: var(--primary); font-weight: 900; }
+    .list { display: grid; gap: 10px; }
+    .item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .item h3 { margin: 0 0 6px; font-size: 15px; }
+    .item p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .danger { color: var(--danger); font-weight: 900; }
+    .success { color: var(--success); font-weight: 900; }
+    .warning { color: var(--warning); font-weight: 900; }
+    .segmented { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+    .segmented button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #334155;
+      border-radius: 999px;
+      min-height: 38px;
+      padding: 0 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .segmented button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    button.primary, button.secondary, button.danger-btn {
+      border: 0;
+      min-height: 44px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button.primary { background: var(--primary); color: #fff; }
+    button.secondary { background: var(--primary-weak); color: var(--primary); }
+    button.danger-btn { background: var(--danger-weak); color: var(--danger); }
+    .empty { padding: 26px 12px; text-align: center; color: #94a3b8; border: 1px dashed #cbd5e1; border-radius: 16px; background: #fff; }
+    .student-card.selected { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+    .invite { text-align: center; background: #eff6ff; color: #1d4ed8; font-size: 30px; font-weight: 900; letter-spacing: .08em; }
+    .field { display: grid; gap: 8px; margin-top: 12px; }
+    .field span { color: #334155; font-size: 13px; font-weight: 800; }
+    input, textarea, select {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+    textarea { min-height: 78px; resize: none; }
+    .ledger strong { font-size: 16px; }
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(15,23,42,.92);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+      font-size: 13px;
+      z-index: 20;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .modal-mask {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: end center;
+      background: rgba(15,23,42,.42);
+      z-index: 30;
+      padding: 18px;
+    }
+    .modal-mask.show { display: grid; }
+    .modal {
+      width: 100%;
+      background: #fff;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 24px 80px rgba(15,23,42,.28);
+    }
+    .modal h3 { margin: 0 0 8px; }
+    .modal p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; }
+    .schedule-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .slot-cell { min-height: 48px; border-radius: 12px; background: #f1f5f9; display: grid; place-items: center; font-size: 12px; color: #64748b; }
+    .slot-cell.open { background: #dcfce7; color: #15803d; }
+    .slot-cell.locked { background: #dbeafe; color: #1d4ed8; }
+    .slot-cell.booked { background: #fee2e2; color: #b91c1c; }
+    @media (max-width: 860px) {
+      .stage { grid-template-columns: 1fr; padding: 18px; gap: 20px; }
+      .intro { order: 2; }
+      .phone { width: min(390px, calc(100vw - 36px)); height: min(812px, calc(100vh - 36px)); }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <aside class="intro">
+      <h1>课时管家 · 教师端原型</h1>
+      <p>这是一个独立网页原型，用来演示新版教师端小程序的信息架构。点击手机里的底部 tab、卡片和审批按钮，可以像小程序一样切换和获得反馈。</p>
+      <div class="flow-card">
+        <b>设计关系</b>
+        <ul class="flow-list">
+          <li><span>1</span><div>首页看概况：学生数、待办数、低课时、近期课程。</div></li>
+          <li><span>2</span><div>待办处理事项：预约、扣课、补签、加入、入账、排课。</div></li>
+          <li><span>3</span><div>记录只做查询：课程历史和余额流水。</div></li>
+          <li><span>4</span><div>学生管理对象：学生列表、邀请码、添加课时包。</div></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="phone" aria-label="教师端小程序原型">
+      <div class="statusbar"><span>14:26</span><span>5G 100%</span></div>
+      <div class="nav">
+        <button id="backBtn" aria-label="返回">‹</button>
+        <div class="nav-title" id="navTitle">首页</div>
+        <button id="moreBtn" aria-label="更多">···</button>
+      </div>
+      <div class="content" id="app"></div>
+      <nav class="tabbar" aria-label="底部标签页" id="tabbar"></nav>
+      <div class="toast" id="toast"></div>
+      <div class="modal-mask" id="modalMask" role="dialog" aria-modal="true">
+        <div class="modal">
+          <h3 id="modalTitle">确认操作</h3>
+          <p id="modalText">是否继续？</p>
+          <div class="actions">
+            <button class="secondary" id="cancelModal">取消</button>
+            <button class="primary" id="confirmModal">确认</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const icons = {
+      home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5"/><path d="M9 20v-6h6v6"/></svg>',
+      todos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6l1 1 2-2"/><path d="M3 12l1 1 2-2"/><path d="M3 18l1 1 2-2"/></svg>',
+      records: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 4h14v16H5z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>',
+      students: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
+    };
+
+    const tabs = [
+      { id: 'home', title: '首页', icon: icons.home },
+      { id: 'todos', title: '待办', icon: icons.todos },
+      { id: 'records', title: '记录', icon: icons.records },
+      { id: 'students', title: '学生', icon: icons.students }
+    ];
+
+    const state = {
+      activeTab: 'home',
+      todoFilter: 'all',
+      selectedStudent: 'chen',
+      modalAction: null,
+      todos: [
+        { id: 'appt1', type: 'appointments', title: '陈同学预约确认', desc: '今天 18:30-19:30 · 公开可约时段', status: 'pending' },
+        { id: 'session1', type: 'sessions', title: '李同学确认扣课', desc: '昨天 19:00 上课 88 分钟 · 扣 1.47 课时', status: 'pending' },
+        { id: 'makeup1', type: 'makeups', title: '王同学补签审批', desc: '5月28日 20:00-21:30 · 忘记下课', status: 'pending' },
+        { id: 'join1', type: 'joins', title: '赵同学加入申请', desc: '通过邀请码 LIN2026 申请加入课堂', status: 'pending' },
+        { id: 'pkg1', type: 'packages', title: '陈同学入账确认', desc: '线下购买 20 课时包 · 微信转账说明', status: 'pending' }
+      ],
+      students: [
+        { id: 'chen', name: '陈同学', note: '周三晚固定课，最近准备考级', hours: 12.25, pending: '入账 1' },
+        { id: 'li', name: '李同学', note: '周末上午优先', hours: 8.5, pending: '扣课 1' },
+        { id: 'wang', name: '王同学', note: '低课时提醒，建议续课', hours: 1.5, pending: '补签 1' },
+        { id: 'zhao', name: '赵同学', note: '新加入申请待确认', hours: 0, pending: '加入 1' }
+      ]
+    };
+
+    const app = document.getElementById('app');
+    const navTitle = document.getElementById('navTitle');
+    const tabbar = document.getElementById('tabbar');
+    const toast = document.getElementById('toast');
+    const modalMask = document.getElementById('modalMask');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+
+    function pendingTodos(type) {
+      return state.todos.filter(item => item.status === 'pending' && (!type || item.type === type));
+    }
+    function pendingCount() { return pendingTodos().length; }
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove('show'), 1500);
+    }
+    function showModal(title, text, action) {
+      state.modalAction = action;
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+      modalMask.classList.add('show');
+    }
+    function closeModal() { modalMask.classList.remove('show'); state.modalAction = null; }
+    function setTab(tab) {
+      state.activeTab = tab;
+      app.scrollTop = 0;
+      render();
+    }
+    function renderTabs() {
+      tabbar.innerHTML = tabs.map(tab => `
+        <button class="tab ${state.activeTab === tab.id ? 'active' : ''}" onclick="setTab('${tab.id}')" aria-label="${tab.title}">
+          ${tab.icon}<span>${tab.title}</span>
+        </button>`).join('');
+    }
+    function typeLabel(type) {
+      return ({ appointments: '预约确认', sessions: '确认扣课', makeups: '补签审批', joins: '加入申请', packages: '入账确认' })[type] || '待办';
+    }
+    function typeCount(type) { return pendingTodos(type).length; }
+    function todoOverviewSections() {
+      const entries = [
+        ['appointments', '预约确认', typeCount('appointments'), '学生提交的新预约、改约或取消申请'],
+        ['sessions', '确认扣课', typeCount('sessions'), '学生下课后生成的待确认扣课记录'],
+        ['makeups', '补签审批', typeCount('makeups'), '忘记签到或下课后的补签申请'],
+        ['joins', '加入申请', typeCount('joins'), '学生通过邀请码申请加入课堂'],
+        ['packages', '入账确认', typeCount('packages'), '学生线下购买课时包后的入账申请']
+      ];
+      return `
+        <div class="section card"><h3 class="section-title">待办分类</h3><p class="muted">待办 tab 只展示统计和入口；点击分类后进入列表。</p></div>
+        <div class="section list">
+          ${entries.map(([type, title, count, desc]) => `
+            <div class="item clickable" onclick="openTodoList('${type}')">
+              <div class="row"><div><h3>${title}</h3><p>${desc}</p></div><div class="badge">${count}</div></div>
+            </div>`).join('')}
+        </div>
+        <div class="section card clickable" onclick="showSchedule()">
+          <div class="row"><div><h3 class="section-title">排课时段管理</h3><p class="muted">设置可预约时段，排课不是具体待办审批。</p></div><span class="pill">去排课</span></div>
+        </div>`;
+    }
+    function openTodoList(type) {
+      state.todoFilter = type;
+      const items = pendingTodos(type);
+      const title = typeLabel(type);
+      navTitle.textContent = title;
+      app.innerHTML = `
+        <div class="hero"><div class="hero-row"><div><small>待办列表</small><h2>${title}</h2></div><span class="pill">${items.length} 条</span></div></div>
+        <div class="section card"><p class="muted">这里展示该分类的待办集合。点击列表项进入详情页，详情页才处理。</p></div>
+        <div class="section list">
+          ${items.length ? items.map(item => `
+            <div class="item clickable" onclick="openTodoDetail('${item.id}')">
+              <div class="row"><div><h3>${item.title}</h3><p>${item.desc}</p></div><span class="pill">详情</span></div>
+            </div>`).join('') : '<div class="empty">当前分类暂无待处理事项</div>'}
+        </div>`;
+    }
+    function openTodoDetail(id) {
+      const item = state.todos.find(todo => todo.id === id);
+      if (!item) return;
+      navTitle.textContent = '待办详情';
+      app.innerHTML = `
+        <div class="hero"><div class="hero-row"><div><small>${typeLabel(item.type)}</small><h2>待办详情</h2></div><span class="pill">待处理</span></div></div>
+        <div class="section card"><h3 class="section-title">${item.title}</h3><p class="muted">${item.desc}</p></div>
+        <div class="section card"><h3 class="section-title">处理动作</h3><p class="muted">只有详情页展示确认、驳回、作废、通过、入账等具体动作。</p>
+          <div class="actions">
+            <button class="danger-btn" onclick="askResolve('${item.id}','reject')">驳回/作废</button>
+            <button class="primary" onclick="askResolve('${item.id}','approve')">确认处理</button>
+          </div>
+        </div>`;
+    }
+    function askResolve(id, result) {
+      const item = state.todos.find(todo => todo.id === id);
+      showModal(result === 'approve' ? '确认处理' : '确认驳回', `${item.title}\n${item.desc}`, () => {
+        item.status = result === 'approve' ? 'done' : 'rejected';
+        showToast(result === 'approve' ? '已确认处理' : '已驳回/作废');
+        openTodoList(item.type);
+      });
+    }
+    function showSchedule() {
+      app.innerHTML = `
+        <div class="hero"><div class="hero-row"><div><small>待办 / 排课</small><h2>排课时段管理</h2></div><span class="pill">可点击预览</span></div></div>
+        <div class="section card">
+          <h3 class="section-title">本周时段</h3>
+          <div class="schedule-grid">
+            <div class="slot-cell open">周一<br>公开</div><div class="slot-cell">周二</div><div class="slot-cell locked">周三<br>陈同学</div><div class="slot-cell booked">周四<br>已约</div><div class="slot-cell open">周五<br>公开</div>
+            <div class="slot-cell">上午</div><div class="slot-cell open">10:00</div><div class="slot-cell locked">19:00</div><div class="slot-cell booked">18:30</div><div class="slot-cell open">20:00</div>
+          </div>
+        </div>
+        <div class="section card">
+          <label class="field"><span>生成范围</span><select><option>未来 1 周</option><option>未来 2 周</option></select></label>
+          <label class="field"><span>时段类型</span><select><option>公开可约</option><option>指定给某位学生</option></select></label>
+          <label class="field"><span>备注</span><textarea>晚间可约时段，优先固定学生。</textarea></label>
+          <button class="primary" style="width:100%;margin-top:12px" onclick="showToast('已模拟发布时段')">发布时段</button>
+        </div>`;
+      navTitle.textContent = '排课';
+    }
+    function homeView() {
+      const low = state.students.filter(s => s.hours > 0 && s.hours < 2);
+      return `
+        <div class="hero"><div class="hero-row"><div><small>教师工作台</small><h2>林老师</h2></div><span class="pill">LIN2026</span></div></div>
+        <div class="grid2">
+          <div class="metric clickable" onclick="setTab('students')"><b>${state.students.length}</b><span>学生总数</span></div>
+          <div class="metric clickable" onclick="setTab('todos')"><b>${pendingCount()}</b><span>待处理</span></div>
+        </div>
+        <div class="section card todo-entry clickable" onclick="setTab('todos')">
+          <div class="row"><div><h3 class="section-title">待办事项</h3><p class="muted">${typeCount('appointments')} 条预约、${typeCount('sessions')} 条扣课、${typeCount('packages')} 条入账待处理</p></div><div class="badge">${pendingCount()}</div></div>
+        </div>
+        <div class="section"><h3 class="section-title">低课时学生</h3><div class="list">
+          ${low.length ? low.map(s => `<div class="item clickable" onclick="state.selectedStudent='${s.id}';setTab('students')"><div class="row"><div><h3>${s.name}</h3><p>${s.note}</p></div><span class="danger">${s.hours.toFixed(2)} 课时</span></div></div>`).join('') : '<div class="empty">暂无低课时学生</div>'}
+        </div></div>
+        <div class="section card"><div class="row"><div><h3 class="section-title">近期课程</h3><p class="muted">今天 18:30 陈同学 · 已确认</p></div><span class="pill">今晚</span></div></div>
+        <div class="section card"><h3 class="section-title">课堂邀请码</h3><div class="invite">LIN2026</div><p class="muted">学生通过邀请码申请加入，老师在待办中处理加入申请。</p></div>`;
+    }
+    function todosView() {
+      return `<div class="hero"><div class="hero-row"><div><small>教师待处理</small><h2>待办事项</h2></div><span class="pill">${pendingCount()} 条</span></div></div>${todoOverviewSections()}`;
+    }
+    function recordsView() {
+      return `
+        <div class="hero"><div class="hero-row"><div><small>查询中心</small><h2>记录</h2></div><span class="pill">只读</span></div></div>
+        <div class="grid2"><div class="metric"><b>26</b><span>累计课程</span></div><div class="metric"><b>38.5</b><span>累计扣课</span></div></div>
+        <div class="section"><h3 class="section-title">课程历史</h3><div class="list">
+          <div class="item"><div class="row"><div><h3>陈同学 · 昨天 19:00</h3><p>上课 88 分钟 · 扣 1.47 课时</p></div><span class="success">已扣课</span></div></div>
+          <div class="item"><div class="row"><div><h3>王同学 · 5月28日补签</h3><p>老师审批后生成补签扣课记录</p></div><span class="warning">补签</span></div></div>
+          <div class="item"><div class="row"><div><h3>李同学 · 待确认记录</h3><p>审批入口已统一移动到“待办”</p></div><span class="pill">待办处理</span></div></div>
+        </div></div>
+        <div class="section"><h3 class="section-title">余额流水</h3><div class="list ledger">
+          <div class="item"><div class="row"><div><h3>课时包入账</h3><p>陈同学 · 变化前 0.00，变化后 20.00</p></div><strong class="success">+20.00</strong></div></div>
+          <div class="item"><div class="row"><div><h3>正常扣课</h3><p>陈同学 · 变化前 13.72，变化后 12.25</p></div><strong class="danger">-1.47</strong></div></div>
+          <div class="item"><div class="row"><div><h3>补签扣课</h3><p>王同学 · 变化前 3.00，变化后 1.50</p></div><strong class="danger">-1.50</strong></div></div>
+        </div></div>`;
+    }
+    function studentsView() {
+      const selected = state.students.find(s => s.id === state.selectedStudent) || state.students[0];
+      return `
+        <div class="hero"><div class="hero-row"><div><small>课堂与学生</small><h2>学生</h2></div><span class="pill">LIN2026</span></div></div>
+        <div class="section card"><h3 class="section-title">课堂邀请码</h3><div class="invite">LIN2026</div><p class="muted">学生通过邀请码申请加入，加入申请统一在“待办”处理。</p></div>
+        <div class="section"><h3 class="section-title">学生列表</h3><div class="list">
+          ${state.students.map(s => `<div class="item student-card clickable ${selected.id === s.id ? 'selected' : ''}" onclick="state.selectedStudent='${s.id}';render()"><div class="row"><div><h3>${s.name}</h3><p>${s.note}</p></div><div style="text-align:right"><div class="${s.hours < 2 && s.hours > 0 ? 'danger' : 'success'}">${s.hours.toFixed(2)} 课时</div><small class="muted">${s.pending}</small></div></div></div>`).join('')}
+        </div></div>
+        <div class="section card"><div class="row"><div><h3 class="section-title">${selected.name}</h3><p class="muted">当前剩余 ${selected.hours.toFixed(2)} 课时 · ${selected.note}</p></div><span class="pill">详情</span></div>
+          <label class="field"><span>老师备注名</span><input value="${selected.name}"></label>
+          <label class="field"><span>常用上课习惯</span><textarea>${selected.note}</textarea></label>
+          <div class="actions"><button class="danger-btn" onclick="showToast('已模拟移除学生')">移除学生</button><button class="primary" onclick="showToast('已模拟保存')">保存</button></div>
+        </div>
+        <div class="section card"><h3 class="section-title">为学生添加课时包</h3><p class="muted">学生已线下付款后，老师可主动添加 20 课时包。</p>
+          <label class="field"><span>选择学生</span><select>${state.students.map(s => `<option ${s.id === selected.id ? 'selected' : ''}>${s.name}</option>`).join('')}</select></label>
+          <label class="field"><span>备注</span><textarea>微信转账后老师手动入账</textarea></label>
+          <button class="primary" style="width:100%;margin-top:12px" onclick="showModal('确认添加课时包','将为 ${selected.name} 添加 20 课时包。',()=>showToast('已模拟添加课时包'))">添加 20 课时包</button>
+        </div>`;
+    }
+    function render() {
+      renderTabs();
+      const title = tabs.find(t => t.id === state.activeTab).title;
+      navTitle.textContent = title;
+      app.innerHTML = ({ home: homeView, todos: todosView, records: recordsView, students: studentsView })[state.activeTab]();
+    }
+    document.getElementById('cancelModal').addEventListener('click', closeModal);
+    document.getElementById('confirmModal').addEventListener('click', () => {
+      const action = state.modalAction;
+      closeModal();
+      if (action) action();
+    });
+    document.getElementById('backBtn').addEventListener('click', () => {
+      if (state.activeTab !== 'home') setTab('home'); else showToast('已在首页');
+    });
+    document.getElementById('moreBtn').addEventListener('click', () => showToast('更多菜单原型'));
+    render();
+  </script>
+</body>
+</html>

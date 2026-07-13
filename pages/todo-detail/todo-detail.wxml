@@ -1,0 +1,31 @@
+<view class="page js-todo-detail">
+  <view class="panel detail-card">
+    <view>
+      <text class="muted small">{{pageTitle}}</text>
+      <view class="detail-title">{{detail.title}}</view>
+    </view>
+    <view class="tag">{{detail.status}}</view>
+  </view>
+
+  <view wx:if="{{detail}}" class="section panel">
+    <view class="section-title">事项详情</view>
+    <view class="detail-meta">
+      <block wx:for="{{detail.rows}}" wx:key="label">
+        <view class="detail-row">
+          <text class="detail-label">{{item.label}}</text>
+          <text class="detail-value">{{item.value}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+  <view wx:else class="section panel empty">该待办不存在或已处理</view>
+
+  <view wx:if="{{detail}}" class="section panel">
+    <view class="section-title">处理动作</view>
+    <text class="muted small">只有详情页负责确认、驳回、作废、通过、入账等动作。</text>
+    <view class="actions">
+      <button class="action-btn reject" bindtap="reject">{{rejectText}}</button>
+      <button class="action-btn approve" bindtap="approve">{{approveText}}</button>
+    </view>
+  </view>
+</view>

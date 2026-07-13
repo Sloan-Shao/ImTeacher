@@ -32,7 +32,7 @@ Page({
   },
 
   goStudents() {
-    wx.navigateTo({ url: "/pages/students/students" });
+    wx.switchTab({ url: "/pages/students/students" });
   },
 
   goAppointments() {
@@ -44,7 +44,7 @@ Page({
   },
 
   goProfile() {
-    wx.switchTab({ url: "/pages/profile/profile" });
+    wx.switchTab({ url: "/pages/students/students" });
   },
 
   goMakeup() {

@@ -113,7 +113,7 @@ Page({
   },
 
   goSession() {
-    wx.switchTab({ url: "/pages/session/session" });
+    wx.navigateTo({ url: "/pages/session/session" });
   },
 
   goHistory() {
@@ -133,14 +133,14 @@ Page({
   },
 
   goTodos() {
-    wx.navigateTo({ url: "/pages/todos/todos" });
+    wx.switchTab({ url: "/pages/todos/todos" });
   },
 
   goStudents() {
-    wx.navigateTo({ url: "/pages/students/students" });
+    wx.switchTab({ url: "/pages/students/students" });
   },
 
   goProfile() {
-    wx.switchTab({ url: "/pages/profile/profile" });
+    wx.switchTab({ url: "/pages/students/students" });
   }
 });

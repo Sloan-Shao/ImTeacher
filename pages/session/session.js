@@ -115,6 +115,6 @@ Page({
   },
 
   goStudents() {
-    wx.navigateTo({ url: "/pages/students/students" });
+    wx.switchTab({ url: "/pages/students/students" });
   }
 });

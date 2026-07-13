@@ -1,4 +1,4 @@
-<view class="page">
+﻿<view class="page">
   <view class="hero">
     <view>
       <text class="muted small">{{role === 'teacher' ? '教师工作台' : '当前学生'}}</text>
@@ -8,7 +8,7 @@
   </view>
 
   <block wx:if="{{role === 'teacher'}}">
-    <view class="section teacher-summary">
+    <view class="section teacher-summary js-teacher-dashboard">
       <view class="summary-card" bindtap="goStudents">
         <text class="summary-number">{{studentCount}}</text>
         <text class="muted small">学生总数</text>
@@ -19,26 +19,7 @@
       </view>
     </view>
 
-    <view class="section grid">
-      <button class="quick-action primary" bindtap="goAppointments">
-        <text class="quick-title">排课时段</text>
-        <text class="quick-sub">管理公开、指定学生和已预约时段</text>
-      </button>
-      <button class="quick-action" bindtap="goStudents">
-        <text class="quick-title">学生管理</text>
-        <text class="quick-sub">查看每位学生自己的剩余课时</text>
-      </button>
-      <button class="quick-action" bindtap="goHistory">
-        <text class="quick-title">课时流水</text>
-        <text class="quick-sub">查看扣课、入账和余额变化记录</text>
-      </button>
-      <button class="quick-action" bindtap="goProfile">
-        <text class="quick-title">课堂管理</text>
-        <text class="quick-sub">邀请码、加入申请、入账申请</text>
-      </button>
-    </view>
-
-    <view class="section panel todo-entry" bindtap="goTodos">
+    <view class="section panel todo-entry js-teacher-todos-entry" bindtap="goTodos">
       <view>
         <view class="section-title">待办事项</view>
         <text class="muted small">{{pendingSummaryText}}</text>
@@ -66,14 +47,26 @@
     </view>
 
     <view class="section panel">
+      <view class="section-title">近期课程</view>
+      <view wx:if="{{nextAppointment}}" class="record">
+        <view>
+          <view class="record-title">{{nextAppointment.topic}}</view>
+          <text class="muted small">{{nextAppointment.timeText}}</text>
+        </view>
+        <text class="record-source">已确认</text>
+      </view>
+      <view wx:else class="empty-mini">暂无近期已确认课程</view>
+    </view>
+
+    <view class="section panel">
       <view class="section-title">课堂邀请码</view>
       <view class="invite-code">{{classroom.inviteCode}}</view>
-      <text class="muted small">学生通过邀请码申请加入，老师通过后才能看到课堂信息。</text>
+      <text class="muted small">学生通过邀请码申请加入，老师在待办中处理加入申请。</text>
     </view>
   </block>
 
   <block wx:else>
-    <view class="balance panel">
+    <view class="balance panel js-student-dashboard">
       <view class="row">
         <view>
           <text class="muted small">剩余课时</text>

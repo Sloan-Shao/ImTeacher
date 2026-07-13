@@ -1,0 +1,12 @@
+.detail-card { display: grid; gap: 18rpx; }
+.detail-title { color: #0f172a; font-size: 34rpx; font-weight: 900; }
+.detail-meta { display: grid; gap: 12rpx; }
+.detail-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20rpx; padding: 18rpx 0; border-bottom: 1rpx solid #e2e8f0; }
+.detail-row:last-child { border-bottom: 0; }
+.detail-label { color: #64748b; font-size: 24rpx; }
+.detail-value { max-width: 430rpx; color: #0f172a; font-size: 26rpx; font-weight: 700; text-align: right; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16rpx; margin-top: 24rpx; }
+.action-btn { height: 76rpx; border-radius: 14rpx; font-size: 26rpx; line-height: 76rpx; }
+.action-btn::after { border: 0; }
+.approve { background: #2563eb; color: #ffffff; }
+.reject { background: #fee2e2; color: #dc2626; }

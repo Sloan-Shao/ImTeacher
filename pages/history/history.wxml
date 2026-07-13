@@ -25,10 +25,6 @@
             <text>扣除：{{item.deductedHours}} 课时</text>
           </view>
           <view wx:if="{{item.note}}" class="note">{{item.note}}</view>
-          <view wx:if="{{role === 'teacher' && item.status === 'pending_confirm'}}" class="actions">
-            <button class="action-btn reject" data-id="{{item.id}}" bindtap="rejectSession">作废</button>
-            <button class="action-btn approve" data-id="{{item.id}}" bindtap="confirmSession">确认扣课</button>
-          </view>
         </view>
       </block>
     </block>
