@@ -1,5 +1,5 @@
 ﻿<view class="page">
-  <view class="hero">
+  <view class="hero {{role === 'teacher' ? 'teacher-hero' : ''}}">
     <view>
       <text class="muted small">{{role === 'teacher' ? '教师工作台' : '当前学生'}}</text>
       <view class="title">{{role === 'teacher' ? teacher.name : student.name}}</view>
@@ -8,7 +8,7 @@
   </view>
 
   <block wx:if="{{role === 'teacher'}}">
-    <view class="section teacher-summary js-teacher-dashboard">
+    <view class="section teacher-summary js-teacher-dashboard js-teacher-home-metrics">
       <view class="summary-card" bindtap="goStudents">
         <text class="summary-number">{{studentCount}}</text>
         <text class="muted small">学生总数</text>
@@ -46,12 +46,12 @@
       <view wx:else class="empty-mini">暂无低课时学生</view>
     </view>
 
-    <view class="section panel">
+    <view class="section panel teacher-course">
       <view class="section-title">近期课程</view>
       <view wx:if="{{nextAppointment}}" class="record">
         <view>
-          <view class="record-title">{{nextAppointment.topic}}</view>
-          <text class="muted small">{{nextAppointment.timeText}}</text>
+          <view class="record-title">{{nextAppointment.timeText}} · {{nextAppointment.studentName}}</view>
+          <text class="muted small">{{nextAppointment.topic}}</text>
         </view>
         <text class="record-source">已确认</text>
       </view>

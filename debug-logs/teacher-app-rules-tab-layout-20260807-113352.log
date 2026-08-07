@@ -1,0 +1,28 @@
+2026-08-07 11:33:52 +0800
+
+Task:
+- Investigate why the new 规则 bottom tab was not visible in the teacher prototype.
+
+Root cause:
+- The tabs array correctly contained five entries, including { id: 'rules', title: '规则' }.
+- The .tabbar CSS still used grid-template-columns: repeat(4, 1fr).
+- The fifth tab flowed to a second row and was clipped by the fixed 74px tabbar height.
+
+TDD red check:
+- Added a bottom-tab layout assertion scoped to the .tabbar CSS block.
+- Command: node .\scripts\automation\check-teacher-app-prototype.js
+- Expected failure observed before CSS change:
+  Error: prototype must render five bottom-tab columns
+
+Implementation:
+- Changed .tabbar grid columns from repeat(4, 1fr) to repeat(5, 1fr).
+- Kept the tabbar height and existing tab interaction model unchanged.
+
+Validation:
+- Command: node .\scripts\automation\check-teacher-app-prototype.js
+- Result: Teacher app prototype structure passed
+
+Files changed:
+- prototypes/teacher-app.html
+- scripts/automation/check-teacher-app-prototype.js
+- debug-logs/teacher-app-rules-tab-layout-20260807-113352.log

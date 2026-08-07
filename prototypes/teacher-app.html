@@ -101,7 +101,7 @@
     .tabbar {
       height: 74px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       background: #fff;
       border-top: 1px solid var(--line);
       padding-bottom: 8px;
@@ -305,14 +305,16 @@
       home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5"/><path d="M9 20v-6h6v6"/></svg>',
       todos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6l1 1 2-2"/><path d="M3 12l1 1 2-2"/><path d="M3 18l1 1 2-2"/></svg>',
       records: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 4h14v16H5z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>',
-      students: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
+      students: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      rules: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg>'
     };
 
     const tabs = [
       { id: 'home', title: '首页', icon: icons.home },
       { id: 'todos', title: '待办', icon: icons.todos },
       { id: 'records', title: '记录', icon: icons.records },
-      { id: 'students', title: '学生', icon: icons.students }
+      { id: 'students', title: '学生', icon: icons.students },
+      { id: 'rules', title: '规则', icon: icons.rules }
     ];
 
     const state = {
@@ -320,6 +322,9 @@
       todoFilter: 'all',
       selectedStudent: 'chen',
       modalAction: null,
+      hourCalculationRule: {
+        thresholdMinutes: 10
+      },
       todos: [
         { id: 'appt1', type: 'appointments', title: '陈同学预约确认', desc: '今天 18:30-19:30 · 公开可约时段', status: 'pending' },
         { id: 'session1', type: 'sessions', title: '李同学确认扣课', desc: '昨天 19:00 上课 88 分钟 · 扣 1.47 课时', status: 'pending' },
@@ -375,6 +380,20 @@
       return ({ appointments: '预约确认', sessions: '确认扣课', makeups: '补签审批', joins: '加入申请', packages: '入账确认' })[type] || '待办';
     }
     function typeCount(type) { return pendingTodos(type).length; }
+    function calculateLessonHours(durationMinutes, thresholdMinutes = state.hourCalculationRule.thresholdMinutes) {
+      const wholeHours = Math.floor(durationMinutes / 60);
+      const remainderMinutes = durationMinutes % 60;
+      return remainderMinutes <= thresholdMinutes ? wholeHours : durationMinutes / 60;
+    }
+    function durationLabel(durationMinutes) {
+      const hours = Math.floor(durationMinutes / 60);
+      const minutes = durationMinutes % 60;
+      return `${hours}小时${minutes}分`;
+    }
+    function rulePreviewRows(thresholdMinutes) {
+      return [250, 251].map(durationMinutes => `
+        <div class="item"><div class="row"><div><h3>${durationLabel(durationMinutes)}</h3><p>余数 ${durationMinutes % 60} 分钟 · 阈值 ${thresholdMinutes} 分钟</p></div><strong>${calculateLessonHours(durationMinutes, thresholdMinutes).toFixed(2)} 课时</strong></div></div>`).join('');
+    }
     function todoOverviewSections() {
       const entries = [
         ['appointments', '预约确认', typeCount('appointments'), '学生提交的新预约、改约或取消申请'],
@@ -485,30 +504,102 @@
           <div class="item"><div class="row"><div><h3>补签扣课</h3><p>王同学 · 变化前 3.00，变化后 1.50</p></div><strong class="danger">-1.50</strong></div></div>
         </div></div>`;
     }
+    function rulesView() {
+      const { thresholdMinutes } = state.hourCalculationRule;
+      return `
+        <div class="hero"><div class="hero-row"><div><small>统一课时计算</small><h2>规则</h2></div><span class="pill">全体学生</span></div></div>
+        <div class="section card"><h3 class="section-title">课时计算规则</h3>
+          <div class="row"><span class="muted">整点基础</span><strong>向下取整</strong></div>
+          <div class="row" style="margin-top:12px"><span class="muted">超出阈值</span><strong>按实际分钟折算</strong></div>
+          <div class="row" style="margin-top:12px"><span class="muted">当前阈值</span><strong>${thresholdMinutes} 分钟</strong></div>
+        </div>
+        <div class="section card"><h3 class="section-title">生效范围</h3><p class="muted">仅未来新签退记录；历史记录和已生成待处理记录保持原结果。</p></div>
+        <div class="section card clickable" onclick="openRuleEditor()"><div class="row"><div><h3 class="section-title">修改规则</h3><p class="muted">调整分钟阈值并查看统一规则试算。</p></div><span class="pill">去修改</span></div></div>`;
+    }
+    function openRuleEditor() {
+      const { thresholdMinutes } = state.hourCalculationRule;
+      navTitle.textContent = '编辑课时规则';
+      app.innerHTML = `
+        <div class="hero"><div class="hero-row"><div><small>规则 / 编辑</small><h2>编辑课时规则</h2></div><span class="pill">统一生效</span></div></div>
+        <div class="section card"><h3 class="section-title">分钟阈值</h3><p class="muted">签到与签退时长在整点基础上未超过阈值时，按向下整点扣课；超过阈值时按实际分钟折算。</p>
+          <label class="field"><span>阈值（0–59 分钟）</span><input id="ruleThreshold" type="number" min="0" max="59" value="${thresholdMinutes}" oninput="renderRulePreview()"></label>
+        </div>
+        <div class="section card"><h3 class="section-title">规则试算</h3><div class="list" id="rulePreview"></div></div>
+        <div class="section card"><p class="muted">保存后仅未来新签退记录使用新规则。</p><div class="actions"><button class="secondary" onclick="setTab('rules')">取消</button><button class="primary" onclick="saveRule()">保存规则</button></div></div>`;
+      renderRulePreview();
+    }
+    function renderRulePreview() {
+      const field = document.getElementById('ruleThreshold');
+      const preview = document.getElementById('rulePreview');
+      if (!field || !preview) return;
+      const parsed = Number.parseInt(field.value, 10);
+      const thresholdMinutes = Number.isInteger(parsed) ? Math.min(59, Math.max(0, parsed)) : 0;
+      preview.innerHTML = rulePreviewRows(thresholdMinutes);
+    }
+    function saveRule() {
+      const field = document.getElementById('ruleThreshold');
+      const thresholdMinutes = Number.parseInt(field?.value, 10);
+      if (!Number.isInteger(thresholdMinutes) || thresholdMinutes < 0 || thresholdMinutes > 59) {
+        showToast('请输入 0–59 分钟的阈值');
+        return;
+      }
+      state.hourCalculationRule.thresholdMinutes = thresholdMinutes;
+      setTab('rules');
+      showToast('已保存，作用于未来新签退记录');
+    }
     function studentsView() {
-      const selected = state.students.find(s => s.id === state.selectedStudent) || state.students[0];
+      const lowCount = state.students.filter(s => s.hours > 0 && s.hours < 2).length;
       return `
         <div class="hero"><div class="hero-row"><div><small>课堂与学生</small><h2>学生</h2></div><span class="pill">LIN2026</span></div></div>
         <div class="section card"><h3 class="section-title">课堂邀请码</h3><div class="invite">LIN2026</div><p class="muted">学生通过邀请码申请加入，加入申请统一在“待办”处理。</p></div>
+        <div class="grid2"><div class="metric"><b>${state.students.length}</b><span>学生总数</span></div><div class="metric"><b>${lowCount}</b><span>低课时</span></div></div>
         <div class="section"><h3 class="section-title">学生列表</h3><div class="list">
-          ${state.students.map(s => `<div class="item student-card clickable ${selected.id === s.id ? 'selected' : ''}" onclick="state.selectedStudent='${s.id}';render()"><div class="row"><div><h3>${s.name}</h3><p>${s.note}</p></div><div style="text-align:right"><div class="${s.hours < 2 && s.hours > 0 ? 'danger' : 'success'}">${s.hours.toFixed(2)} 课时</div><small class="muted">${s.pending}</small></div></div></div>`).join('')}
-        </div></div>
-        <div class="section card"><div class="row"><div><h3 class="section-title">${selected.name}</h3><p class="muted">当前剩余 ${selected.hours.toFixed(2)} 课时 · ${selected.note}</p></div><span class="pill">详情</span></div>
+          ${state.students.map(s => `<div class="item student-card clickable" onclick="openStudentDetail('${s.id}')"><div class="row"><div><h3>${s.name}</h3><p>${s.note}</p></div><div style="text-align:right"><div class="${s.hours < 2 && s.hours > 0 ? 'danger' : 'success'}">${s.hours.toFixed(2)} 课时</div><small class="muted">${s.pending}</small><div><span class="pill">详情</span></div></div></div></div>`).join('')}
+        </div></div>`;
+    }
+    function openStudentDetail(id) {
+      const selected = state.students.find(s => s.id === id);
+      if (!selected) return;
+      state.selectedStudent = id;
+      navTitle.textContent = '学生详情';
+      app.innerHTML = `
+        <div class="hero"><div class="hero-row"><div><small>学生 / 业务详情</small><h2>学生详情</h2></div></div></div>
+        <div class="section card student-summary"><div class="row"><div><h3 class="section-title">${selected.name}</h3><p class="muted">课时余额</p></div><div style="text-align:right"><strong class="${selected.hours < 2 && selected.hours > 0 ? 'danger' : 'success'}">${selected.hours.toFixed(2)} 课时</strong><small class="muted">待处理：${selected.pending}</small></div></div></div>
+        <div class="section card student-profile"><h3 class="section-title">学生资料</h3><p class="muted">老师备注：${selected.name}</p><p class="muted">常用上课习惯：${selected.note}</p></div>
+        <div class="section card"><h3 class="section-title">管理</h3><p class="muted">编辑资料和课时包入账需要点击入口后再填写。</p>
+          <div class="actions"><button class="secondary" onclick="openStudentEdit('${selected.id}')">编辑资料</button><button class="primary" onclick="openStudentPackageEntry('${selected.id}')">添加课时包</button></div>
+          <button class="danger-btn" style="width:100%;margin-top:12px" onclick="showToast('已模拟移除学生')">移除学生</button>
+        </div>`;
+    }
+    function openStudentEdit(id) {
+      const selected = state.students.find(s => s.id === id);
+      if (!selected) return;
+      navTitle.textContent = '编辑资料';
+      app.innerHTML = `
+        <div class="hero"><div class="hero-row"><div><small>学生 / 编辑资料</small><h2>编辑资料</h2></div><span class="pill">${selected.name}</span></div></div>
+        <div class="section card"><h3 class="section-title">学生资料</h3>
           <label class="field"><span>老师备注名</span><input value="${selected.name}"></label>
           <label class="field"><span>常用上课习惯</span><textarea>${selected.note}</textarea></label>
-          <div class="actions"><button class="danger-btn" onclick="showToast('已模拟移除学生')">移除学生</button><button class="primary" onclick="showToast('已模拟保存')">保存</button></div>
-        </div>
-        <div class="section card"><h3 class="section-title">为学生添加课时包</h3><p class="muted">学生已线下付款后，老师可主动添加 20 课时包。</p>
-          <label class="field"><span>选择学生</span><select>${state.students.map(s => `<option ${s.id === selected.id ? 'selected' : ''}>${s.name}</option>`).join('')}</select></label>
+          <div class="actions"><button class="secondary" onclick="openStudentDetail('${selected.id}')">取消</button><button class="primary" onclick="showToast('已模拟保存')">保存</button></div>
+        </div>`;
+    }
+    function openStudentPackageEntry(id) {
+      const selected = state.students.find(s => s.id === id);
+      if (!selected) return;
+      navTitle.textContent = '课时包入账';
+      app.innerHTML = `
+        <div class="hero"><div class="hero-row"><div><small>学生 / 课时包入账</small><h2>课时包入账</h2></div><span class="pill">${selected.name}</span></div></div>
+        <div class="section card"><h3 class="section-title">课时包入账</h3><p class="muted">学生已线下付款后，老师可在这里添加 20 课时包。</p>
+          <label class="field"><span>选择学生</span><input value="${selected.name}" readonly></label>
           <label class="field"><span>备注</span><textarea>微信转账后老师手动入账</textarea></label>
-          <button class="primary" style="width:100%;margin-top:12px" onclick="showModal('确认添加课时包','将为 ${selected.name} 添加 20 课时包。',()=>showToast('已模拟添加课时包'))">添加 20 课时包</button>
+          <div class="actions"><button class="secondary" onclick="openStudentDetail('${selected.id}')">取消</button><button class="primary" onclick="showModal('确认添加课时包','将为 ${selected.name} 添加 20 课时包。',()=>showToast('已模拟添加课时包'))">添加 20 课时包</button></div>
         </div>`;
     }
     function render() {
       renderTabs();
       const title = tabs.find(t => t.id === state.activeTab).title;
       navTitle.textContent = title;
-      app.innerHTML = ({ home: homeView, todos: todosView, records: recordsView, students: studentsView })[state.activeTab]();
+      app.innerHTML = ({ home: homeView, todos: todosView, records: recordsView, students: studentsView, rules: rulesView })[state.activeTab]();
     }
     document.getElementById('cancelModal').addEventListener('click', closeModal);
     document.getElementById('confirmModal').addEventListener('click', () => {

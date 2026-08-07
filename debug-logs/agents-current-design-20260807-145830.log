@@ -1,0 +1,31 @@
+2026-08-07 14:58:30 +0800
+
+Task:
+- Update AGENTS.md to fully reflect the current teacher prototype design.
+
+Scope:
+- AGENTS.md only.
+- No prototype HTML, interaction, or automation-check behavior changed.
+
+Rules synchronized from the current design:
+- Fixed five-column bottom navigation: 首页 / 待办 / 记录 / 学生 / 规则.
+- Tab homepages provide overview, summaries, and entries only.
+- Todo list/detail/action boundary and independent schedule page.
+- Read-only records tab.
+- Student tab, student detail summary/profile/management hierarchy, and explicit edit-entry behavior.
+- Unified lesson-hour rule scope, threshold calculation, future-only effectiveness, and rule-editor-only controls.
+
+Prototype evidence checked:
+- Five bottom-tab columns and rules tab route.
+- Student summary and profile card markers.
+- Calculation function uses remainderMinutes <= thresholdMinutes for whole-hour deduction.
+- Rule summary states future sign-out records only.
+- Rule editor exists as a separate page.
+
+Validation:
+- Command: node .\scripts\automation\check-teacher-app-prototype.js
+- Result: Teacher app prototype structure passed
+
+Files changed:
+- AGENTS.md
+- debug-logs/agents-current-design-20260807-145830.log

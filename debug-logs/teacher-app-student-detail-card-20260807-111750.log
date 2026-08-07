@@ -1,0 +1,37 @@
+2026-08-07 11:17:50 +0800
+
+Task:
+- Optimize the student detail summary, profile, and management cards.
+- Remove duplicate profile information from the summary and rename 管理动作 to 管理.
+
+Initial findings:
+- The student summary mixed balance status with the student's class habit.
+- The student profile repeated the class habit already shown in the summary.
+- The management card used the longer title 管理动作.
+
+TDD red check:
+- Updated scripts/automation/check-teacher-app-prototype.js first.
+- Command: node .\scripts\automation\check-teacher-app-prototype.js
+- Expected failure observed before prototype changes:
+  Error: prototype student detail missing business action: student-summary
+
+Implementation:
+- Removed the duplicate lesson-balance pill from the student-detail hero.
+- Added the student-summary marker and limited its content to:
+  - student name
+  - lesson balance
+  - pending status
+- Added the student-profile marker and kept:
+  - teacher remark
+  - usual lesson habit
+- Renamed 管理动作 to 管理.
+- Kept default student detail read-only and preserved the existing edit and package-entry routes.
+
+Validation:
+- Command: node .\scripts\automation\check-teacher-app-prototype.js
+- Result: Teacher app prototype structure passed
+
+Files changed:
+- prototypes/teacher-app.html
+- scripts/automation/check-teacher-app-prototype.js
+- debug-logs/teacher-app-student-detail-card-20260807-111750.log

@@ -37,6 +37,7 @@ Page({
   refresh() {
     const state = store.getState();
     const role = store.getCurrentRole();
+    const studentNameById = new Map((state.students || []).map((item) => [item.id, item.name]));
     const teacherStudents = store.getTeacherStudents()
       .filter((item) => item.status !== "disabled")
       .map((item) => ({
@@ -79,6 +80,7 @@ Page({
     const nextAppointment = upcomingAppointments[0]
       ? {
           ...upcomingAppointments[0],
+          studentName: studentNameById.get(upcomingAppointments[0].studentId) || "学生",
           timeText: `${format.formatDateTime(upcomingAppointments[0].startTime)} - ${format.formatDateTime(upcomingAppointments[0].endTime)}`
         }
       : null;

@@ -1,0 +1,42 @@
+2026-07-13 14:24:16 +0800
+
+Task:
+- Adjust prototypes/teacher-app.html to comply with AGENTS.md teacher tab responsibility boundaries.
+- Focus on removing direct business actions from the student tab homepage.
+
+Initial findings:
+- AGENTS.md requires teacher tab homepages to show only overview, statistics, summaries, and entries.
+- studentsView() directly rendered editable student fields and action buttons:
+  - 移除学生
+  - 保存
+  - 添加 20 课时包
+- scripts/automation/check-teacher-app-prototype.js did not protect the student tab homepage boundary.
+
+TDD red check:
+- Updated scripts/automation/check-teacher-app-prototype.js first.
+- Command: node .\scripts\automation\check-teacher-app-prototype.js
+- Expected failure observed before prototype changes:
+  Error: prototype missing Chinese text: 学生详情
+
+Implementation:
+- Changed studentsView() to render only:
+  - classroom invite code
+  - student count and low-hour metrics
+  - student list with detail entries
+- Added openStudentDetail(id) as the student business detail page.
+- Moved these actions to openStudentDetail(id):
+  - 保存
+  - 移除学生
+  - 添加 20 课时包
+- Kept todo overview/list/detail boundaries unchanged.
+- Kept records tab read-only.
+- Kept schedule publish action inside the independent schedule page.
+
+Validation:
+- Command: node .\scripts\automation\check-teacher-app-prototype.js
+- Result: Teacher app prototype structure passed
+
+Files changed:
+- prototypes/teacher-app.html
+- scripts/automation/check-teacher-app-prototype.js
+- debug-logs/teacher-app-tab-boundary-20260713-142416.log

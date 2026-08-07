@@ -1,0 +1,38 @@
+2026-08-07 17:10:11 +0800
+
+Task:
+- Implement the first teacher-facing Mini Program page using prototypes/teacher-app.html as the homepage reference.
+- Scope limited to the teacher branch of pages/dashboard.
+
+Implementation:
+- Added a teacher-only gradient workbench hero without changing the student homepage hero.
+- Kept teacher homepage as overview and entry only:
+  - student count
+  - pending total and todo entry
+  - low-hour student summaries
+  - next confirmed course summary
+  - classroom invite code
+- Added nextAppointment.studentName by resolving the appointment student ID from local store state.
+- Added homepage marker js-teacher-home-metrics.
+- Styled todo entry and recent-course card to align with prototype hierarchy.
+- Kept all business actions outside the teacher homepage.
+
+TDD red check:
+- Extended scripts/automation/check-teacher-tabs-structure.js before implementation.
+- Expected failure observed:
+  Error: teacher dashboard must use the prototype workbench hero
+
+Validation:
+- Command: node .\scripts\automation\check-teacher-tabs-structure.js
+- Result: Teacher tab structure assertions passed
+- Command: npm run check
+- Result: Teacher tab structure assertions passed
+- Command: node .\scripts\automation\check-teacher-ui.js
+- Result: unable to connect to ws://127.0.0.1:9420 because no WeChat DevTools automation session was available.
+
+Files changed:
+- pages/dashboard/dashboard.js
+- pages/dashboard/dashboard.wxml
+- pages/dashboard/dashboard.wxss
+- scripts/automation/check-teacher-tabs-structure.js
+- debug-logs/teacher-dashboard-20260807-171011.log

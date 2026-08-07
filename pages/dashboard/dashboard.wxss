@@ -5,6 +5,26 @@
   gap: 24rpx;
 }
 
+.teacher-hero {
+  padding: 32rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8 55%, #0f172a);
+  color: #ffffff;
+}
+
+.teacher-hero .muted,
+.teacher-hero .tag {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.teacher-hero .tag {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.teacher-hero .title {
+  color: #ffffff;
+}
+
 .balance {
   margin-top: 34rpx;
 }
@@ -74,6 +94,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 20rpx;
+  border-color: #bfdbfe;
+  background: linear-gradient(180deg, #ffffff, #f8fbff);
 }
 
 .todo-badge {
@@ -107,6 +129,10 @@
   font-size: 48rpx;
   font-weight: 900;
   text-align: center;
+}
+
+.teacher-course .record {
+  padding-top: 8rpx;
 }
 
 .empty-mini {

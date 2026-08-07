@@ -1,0 +1,41 @@
+2026-08-07 11:29:55 +0800
+
+Task:
+- Add a unified lesson-hour calculation rules tab to the teacher prototype.
+- Keep the rules tab as summary and edit-entry only; place editable controls in a dedicated rule editor.
+
+Rule decisions:
+- Applies to all students uniformly.
+- Lesson-hour unit is 60 minutes.
+- Calculate whole hours with Math.floor(durationMinutes / 60).
+- When remaining minutes are less than or equal to the configured threshold, deduct whole hours only.
+- When remaining minutes exceed the configured threshold, deduct actual durationMinutes / 60.
+- Default threshold is 10 minutes.
+- The rule applies only to future new sign-out records.
+
+TDD red check:
+- Updated scripts/automation/check-teacher-app-prototype.js first.
+- Command: node .\scripts\automation\check-teacher-app-prototype.js
+- Expected failure observed before implementation:
+  Error: prototype missing Chinese text: 规则
+
+Implementation:
+- Added the fifth bottom tab: 规则.
+- Added state.hourCalculationRule.thresholdMinutes.
+- Added calculateLessonHours(), durationLabel(), and rulePreviewRows().
+- Added rulesView() as a read-only summary and edit entry.
+- Added openRuleEditor(), renderRulePreview(), and saveRule().
+- Added generic rule preview samples for 250 and 251 minutes:
+  - 4小时10分 uses whole-hour deduction at threshold 10.
+  - 4小时11分 uses actual-minute deduction at threshold 10.
+- Added AGENTS.md rules for the fifth tab and edit-page-only rule controls.
+
+Validation:
+- Command: node .\scripts\automation\check-teacher-app-prototype.js
+- Result: Teacher app prototype structure passed
+
+Files changed:
+- AGENTS.md
+- prototypes/teacher-app.html
+- scripts/automation/check-teacher-app-prototype.js
+- debug-logs/teacher-app-rules-tab-20260807-112955.log

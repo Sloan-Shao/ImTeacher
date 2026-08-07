@@ -33,8 +33,14 @@ for (const pagePath of [
 
 const dashboardWxml = read("pages/dashboard/dashboard.wxml");
 const dashboardJs = read("pages/dashboard/dashboard.js");
+const dashboardWxss = read("pages/dashboard/dashboard.wxss");
 assert(dashboardWxml.includes("js-teacher-dashboard"), "teacher dashboard marker must remain");
+assert(dashboardWxml.includes("teacher-hero"), "teacher dashboard must use the prototype workbench hero");
+assert(dashboardWxml.includes("js-teacher-home-metrics"), "teacher dashboard must identify the overview metrics");
 assert(dashboardWxml.includes("js-teacher-todos-entry"), "teacher dashboard must keep only a todo entry");
+assert(dashboardWxml.includes("nextAppointment.studentName"), "teacher dashboard must show the next-course student");
+assert(dashboardJs.includes("studentName:"), "teacher dashboard must derive the next-course student");
+assert(dashboardWxss.includes("linear-gradient"), "teacher dashboard must style the workbench hero with the prototype gradient");
 for (const forbidden of ["js-go-appointments", "js-go-students", "js-go-history", "js-go-profile"]) {
   assert(!dashboardWxml.includes(forbidden), `teacher dashboard must not expose duplicated shortcut ${forbidden}`);
 }
